@@ -8,9 +8,21 @@
     const topVideo = document.getElementById('topStageVideo');
     const videoStageSection = document.getElementById('videoStageSection');
     const coverBars = Array.from(document.querySelectorAll('#videoCoverBars .vc-bar'));
-    const nurserySection = document.getElementById('nurseryShowcaseSection');
-    const nurserySteps = Array.from(document.querySelectorAll('#nurseryShowcaseSection .nursery-step'));
+    const welcomeDirSection = document.getElementById('welcomeDirectorSection');
+    const wdPhotoStep = document.getElementById('wdPhotoStep');
+    const wdQuoteSteps = Array.from(document.querySelectorAll('#welcomeDirectorSection .wd-quote-step'));
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* تبديل نص الهيرو الكبير فوق الفيديو */
+    const heroSlides = Array.from(document.querySelectorAll('#heroOverlay .hero-overlay-text'));
+    if (heroSlides.length > 1 && !reducedMotion) {
+        let heroIdx = 0;
+        setInterval(function () {
+            heroSlides[heroIdx].classList.remove('on');
+            heroIdx = (heroIdx + 1) % heroSlides.length;
+            heroSlides[heroIdx].classList.add('on');
+        }, 4200);
+    }
 
     function clamp(v, min, max) {
         return Math.min(max, Math.max(min, v));
@@ -59,63 +71,103 @@
         });
     }
 
-    /* Scroll-Driven Reveal شبيه بـ "Roots في لمحة": يمين أولاً -> كلام الشمال ثانياً -> الصورة ثالثاً */
-    const nurseryStates = nurserySteps.map(function () {
+    /* حركة ظهور صورة المديرة أولاً ثم الكتابة والتوقيع مع التمرير */
+    const wdPhotoState = {
+        opacity: 0,
+        ty: 48,
+        scale: 0.96
+    };
+
+    const wdStates = wdQuoteSteps.map(function () {
         return {
             opacity: 0,
-            ty: 32,
-            scale: 0.97
+            ty: 28
         };
     });
 
-    function computeNurseryTargets() {
-        if (!nurserySection || !nurserySteps.length) return [];
-
-        if (reducedMotion) {
-            return nurserySteps.map(function () {
-                return { opacity: 1, ty: 0, scale: 1 };
-            });
+    function computeWdTargets() {
+        if (!welcomeDirSection) {
+            return {
+                photo: { opacity: 1, ty: 0, scale: 1 },
+                quotes: []
+            };
         }
 
-        const rect = nurserySection.getBoundingClientRect();
+        if (reducedMotion || window.innerWidth <= 960) {
+            return {
+                photo: { opacity: 1, ty: 0, scale: 1 },
+                quotes: wdQuoteSteps.map(function () {
+                    return { opacity: 1, ty: 0 };
+                })
+            };
+        }
+
+        const rect = welcomeDirSection.getBoundingClientRect();
         const vh = window.innerHeight || 800;
         const scrollable = Math.max(1, rect.height - vh);
         const progress = clamp(-rect.top / scrollable, 0, 1);
 
-        // 0: جزء اليمين، 1: كلام الشمال، 2: الصورة المرفقة
-        const windows = [
-            [0.02, 0.28],
-            [0.24, 0.52],
-            [0.48, 0.78]
+        // 1) الصورة تظهر أولاً (0.00 -> 0.25)
+        const photoP = clamp(progress / 0.25, 0, 1);
+        const photoEased = smoothstep(0, 1, photoP);
+        const photoTarget = {
+            opacity: photoEased,
+            ty: (1 - photoEased) * 44,
+            scale: 0.96 + photoEased * 0.04
+        };
+
+        // 2) الكتابة تظهر بعد الصورة على مرحلتين
+        const quoteWindows = [
+            [0.22, 0.45],
+            [0.44, 0.72]
         ];
 
-        return nurserySteps.map(function (_, idx) {
-            const win = windows[idx] || [0.1 + idx * 0.2, 0.35 + idx * 0.2];
+        const quotesTarget = wdQuoteSteps.map(function (_, idx) {
+            const win = quoteWindows[idx] || [0.3, 0.65];
             const localP = clamp((progress - win[0]) / Math.max(0.05, win[1] - win[0]), 0, 1);
             const eased = smoothstep(0, 1, localP);
             return {
                 opacity: eased,
-                ty: (1 - eased) * clamp(vh * 0.04, 18, 36),
-                scale: 0.96 + eased * 0.04
+                ty: (1 - eased) * 26
             };
         });
+
+        return {
+            photo: photoTarget,
+            quotes: quotesTarget
+        };
     }
 
-    function applyNurseryStates(list) {
-        nurserySteps.forEach(function (el, idx) {
-            const st = list[idx];
+    function applyWdStates(targetObj) {
+        if (wdPhotoStep && targetObj.photo) {
+            const p = targetObj.photo;
+            wdPhotoStep.style.opacity = p.opacity.toFixed(4);
+            wdPhotoStep.style.transform =
+                'translate3d(0, ' + p.ty.toFixed(2) + 'px, 0) scale(' + p.scale.toFixed(4) + ')';
+        }
+
+        wdQuoteSteps.forEach(function (el, idx) {
+            const st = targetObj.quotes[idx];
             if (!st) return;
             el.style.opacity = st.opacity.toFixed(4);
-            el.style.transform = 'translate3d(0, ' + st.ty.toFixed(2) + 'px, 0) scale(' + st.scale.toFixed(4) + ')';
+            el.style.transform = 'translate3d(0, ' + st.ty.toFixed(2) + 'px, 0)';
         });
     }
 
-    function syncNurseryImmediate() {
-        const targets = computeNurseryTargets();
-        targets.forEach(function (t, idx) {
-            nurseryStates[idx] = Object.assign({}, t);
+    function syncWdImmediate() {
+        const targets = computeWdTargets();
+        wdPhotoState.opacity = targets.photo.opacity;
+        wdPhotoState.ty = targets.photo.ty;
+        wdPhotoState.scale = targets.photo.scale;
+
+        targets.quotes.forEach(function (t, idx) {
+            wdStates[idx] = Object.assign({}, t);
         });
-        applyNurseryStates(nurseryStates);
+
+        applyWdStates({
+            photo: wdPhotoState,
+            quotes: wdStates
+        });
     }
 
     function showPage() {
@@ -136,7 +188,7 @@
             playTopVideo();
         }
         updateVideoCoverBars();
-        syncNurseryImmediate();
+        syncWdImmediate();
         syncHighlightsImmediate();
     }
 
@@ -144,7 +196,7 @@
         const html = document.documentElement;
         html.lang = lang;
         html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        document.title = titles[lang];
+        document.title = titles[lang] || titles.en;
 
         document.querySelectorAll('.lsw button').forEach((btn) => {
             const active = btn.dataset.l === lang;
@@ -157,11 +209,11 @@
         } catch (_) { }
     }
 
-    let savedLang = 'ar';
+    let savedLang = 'en';
     try {
-        savedLang = localStorage.getItem('roots-lang') || 'ar';
+        savedLang = localStorage.getItem('roots-lang') || 'en';
     } catch (_) { }
-    setLang(savedLang === 'en' ? 'en' : 'ar');
+    setLang(savedLang === 'ar' ? 'ar' : 'en');
 
     document.querySelectorAll('.lsw button').forEach((btn) => {
         btn.addEventListener('click', () => setLang(btn.dataset.l));
@@ -256,7 +308,6 @@
             };
         });
 
-        // إزاحة متجاوبة تمنع خروج البطاقات خارج الشاشات الضيقة والعريضة
         const sideOffset = vw <= 600 ? vw * 0.09 : Math.min(250, vw * 0.2);
         const followerCount = Math.max(1, total - 1);
 
@@ -335,25 +386,39 @@
     function stepSmoothHighlights() {
         rafId = null;
         const { bgTargets, cardTargets } = computeTargets();
-        const nurseryTargets = computeNurseryTargets();
+        const wdTargets = computeWdTargets();
         const factor = reducedMotion ? 1 : 0.14;
         let needsMore = false;
 
-        nurseryTargets.forEach(function (t, idx) {
-            const cur = nurseryStates[idx];
+        wdPhotoState.opacity = lerp(wdPhotoState.opacity, wdTargets.photo.opacity, factor);
+        wdPhotoState.ty = lerp(wdPhotoState.ty, wdTargets.photo.ty, factor);
+        wdPhotoState.scale = lerp(wdPhotoState.scale, wdTargets.photo.scale, factor);
+
+        if (
+            Math.abs(wdPhotoState.opacity - wdTargets.photo.opacity) > 0.0015 ||
+            Math.abs(wdPhotoState.ty - wdTargets.photo.ty) > 0.12 ||
+            Math.abs(wdPhotoState.scale - wdTargets.photo.scale) > 0.0015
+        ) {
+            needsMore = true;
+        }
+
+        wdTargets.quotes.forEach(function (t, idx) {
+            const cur = wdStates[idx];
             cur.opacity = lerp(cur.opacity, t.opacity, factor);
             cur.ty = lerp(cur.ty, t.ty, factor);
-            cur.scale = lerp(cur.scale, t.scale, factor);
 
             if (
                 Math.abs(cur.opacity - t.opacity) > 0.0015 ||
-                Math.abs(cur.ty - t.ty) > 0.12 ||
-                Math.abs(cur.scale - t.scale) > 0.0015
+                Math.abs(cur.ty - t.ty) > 0.12
             ) {
                 needsMore = true;
             }
         });
-        applyNurseryStates(nurseryStates);
+
+        applyWdStates({
+            photo: wdPhotoState,
+            quotes: wdStates
+        });
 
         bgTargets.forEach((t, idx) => {
             const cur = bgStates[idx];
@@ -398,7 +463,7 @@
     function scheduleSmoothHighlights() {
         updateVideoCoverBars();
         if (reducedMotion) {
-            syncNurseryImmediate();
+            syncWdImmediate();
             syncHighlightsImmediate();
             return;
         }

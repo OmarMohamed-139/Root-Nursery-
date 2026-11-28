@@ -139,15 +139,16 @@ a {
     padding-inline: var(--container-px);
 }
 
-/* Navbar — متناسق مع ثيم الموقع */
+/* Navbar */
 header {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 50;
-    background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+    background: color-mix(in srgb, var(--navy) 96%, #000);
     backdrop-filter: blur(10px);
-    border-bottom: 1.5px solid var(--line);
-    box-shadow: 0 6px 24px color-mix(in srgb, var(--ink) 7%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .3);
+    color: #f6f1e4;
 }
 
 header .wrap {
@@ -159,23 +160,25 @@ header .wrap {
 }
 
 .brand {
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 2px 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    max-width: 150px;
+    max-width: 175px;
 }
 
 .brand img {
-    height: clamp(32px, 3vw, 40px);
+    height: clamp(34px, 3.2vw, 42px);
     max-width: 100%;
     width: auto;
     object-fit: contain;
     display: block;
-    transform: scaleX(-1);
+    transform: none;
+    mix-blend-mode: screen;
+    filter: contrast(1.12) brightness(1.06);
 }
 
 nav {
@@ -191,23 +194,24 @@ header nav a {
     padding: 6px 15px;
     font-size: clamp(0.84rem, 0.35vw + 0.75rem, 0.96rem);
     font-weight: 600;
-    color: var(--ink);
-    background: var(--bg);
-    border: 1px solid var(--line);
+    color: #f6f1e4;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
     border-radius: 999px;
     transition: background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
 }
 
 header nav a:hover {
-    background: var(--soft);
+    background: var(--gold);
     border-color: var(--gold);
+    color: #241a08;
     transform: translateY(-1px);
 }
 
 header nav a.on {
-    background: var(--teal);
-    border-color: var(--teal);
-    color: var(--onteal);
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #241a08;
 }
 
 a:focus-visible,
@@ -229,18 +233,19 @@ button:focus-visible {
     min-height: 36px;
     padding: 4px 15px;
     border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    background: transparent;
+    color: #f6f1e4;
     font: 600 .88rem Cairo, Tahoma, sans-serif;
     text-decoration: none;
     cursor: pointer;
-    transition: background .25s ease, border-color .25s ease, filter .25s ease;
+    transition: background .25s ease, border-color .25s ease, filter .25s ease, color .25s ease;
 }
 
 .pill:hover {
-    background: var(--soft);
+    background: var(--gold);
     border-color: var(--gold);
+    color: #241a08;
 }
 
 .pill.gold {
@@ -253,24 +258,18 @@ button:focus-visible {
     filter: brightness(1.05);
 }
 
-.pill.icon {
-    width: 36px;
-    padding: 0;
-    flex-shrink: 0;
-}
-
 .lsw {
     display: inline-flex;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
     border-radius: 999px;
     overflow: hidden;
-    background: var(--bg);
+    background: transparent;
     flex-shrink: 0;
 }
 
 .lsw button {
     background: transparent;
-    color: var(--ink);
+    color: #f6f1e4;
     border: 0;
     padding: 4px 12px;
     font: 600 .86rem Cairo, Tahoma, sans-serif;
@@ -279,12 +278,12 @@ button:focus-visible {
 }
 
 .lsw button.on {
-    background: var(--teal);
-    color: var(--onteal);
+    background: var(--gold);
+    color: #241a08;
 }
 
 .lsw button:not(.on):hover {
-    background: var(--soft);
+    background: color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 /* Buttons & Pages */
@@ -326,28 +325,138 @@ button:focus-visible {
     display: block;
 }
 
-/* قسم الفيديو المستقل بحواف بسيطة بعيدة عن الهيكل وتدرج ألوان الثيم عند السكرول */
+/* قسم الفيديو الرئيسي */
 .video-stage-section {
     position: relative;
-    height: min(175vh, 175dvh);
-    min-height: 820px;
-    background: var(--bg);
-    padding: clamp(10px, 1.4vw, 18px) var(--container-px);
+    height: min(165vh, 165dvh);
+    min-height: 680px;
+    background: var(--navy);
+    padding: 0;
     z-index: 12;
 }
 
 .video-stage-sticky {
     position: sticky;
-    top: calc(var(--header-h) + clamp(10px, 1.4vw, 18px));
-    height: calc(min(100vh, 100dvh) - var(--header-h) - clamp(20px, 2.8vw, 36px));
-    min-height: 320px;
-    max-height: 920px;
+    top: var(--header-h);
+    height: calc(min(100vh, 100dvh) - var(--header-h));
+    min-height: 420px;
+    max-height: none;
     width: 100%;
     overflow: hidden;
-    border-radius: clamp(14px, 1.8vw, 24px);
-    border: 1.5px solid var(--line);
-    background: linear-gradient(135deg, var(--teal) 0%, var(--gold) 100%);
-    box-shadow: 0 14px 36px color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: 0;
+    border: 0;
+    background: var(--navy);
+    box-shadow: none;
+}
+
+.video-stage-sticky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(0deg, #04101f 0%, #04101f33 38%, #04101f4d 100%);
+    pointer-events: none;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(16px, 4vw, 48px);
+    pointer-events: none;
+}
+
+.hero-overlay-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
+}
+
+.hero-overlay-text.on {
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-overlay-text strong {
+    display: block;
+    color: #fdfbf5;
+    font-family: 'Reem Kufi', Fraunces, Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw + 0.6rem, 5.4rem);
+    line-height: 1.08;
+    text-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+}
+
+.hero-overlay-text span {
+    display: block;
+    margin-top: clamp(10px, 1.6vw, 18px);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: clamp(0.95rem, 1vw + 0.7rem, 1.3rem);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+/* شريط التواصل الاجتماعي الرأسي */
+.social-rail {
+    position: absolute;
+    inset-inline-start: clamp(10px, 2vw, 28px);
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding-block: 24px;
+    pointer-events: none;
+}
+
+.social-rail::before,
+.social-rail::after {
+    content: "";
+    width: 1px;
+    flex: 1;
+    max-height: 90px;
+    background: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+.social-rail a {
+    pointer-events: auto;
+    color: #f6f1e4;
+    display: inline-flex;
+    opacity: .85;
+    transition: opacity .2s ease, color .2s ease, transform .2s ease;
+}
+
+.social-rail a:hover {
+    opacity: 1;
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.social-rail svg {
+    width: 19px;
+    height: 19px;
+}
+
+@media (max-width: 800px) {
+    .social-rail {
+        display: none;
+    }
 }
 
 .top-stage-video {
@@ -372,117 +481,174 @@ button:focus-visible {
 .vc-bar {
     flex: 1;
     width: 100%;
-    background: linear-gradient(90deg,
-            color-mix(in srgb, var(--teal) 92%, var(--bg)) 0%,
-            color-mix(in srgb, var(--teal) 76%, var(--gold)) 55%,
-            color-mix(in srgb, var(--gold) 85%, var(--bg)) 100%);
+    background: var(--navy);
     transform: scaleY(0);
     transform-origin: center top;
     will-change: transform;
 }
 
-/* سيكشن معلومات الحضانة بأسلوب تمرير شبيه بـ "Roots في لمحة": يمين -> شمال -> الصورة المرفقة */
-.nursery-glance-section {
+/* سيكشن "كلمة المديرة" 3 أعمدة مطابق لـ Welcome From the Director في IAA */
+.welcome-dir-stage {
     position: relative;
-    min-height: min(225vh, 225dvh);
-    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--soft) 55%, var(--bg)) 100%);
-    border-bottom: 1.5px solid var(--line);
+    min-height: min(195vh, 195dvh);
+    background: var(--navy);
+    color: #f6f1e4;
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
+    z-index: 10;
 }
 
-.nursery-glance-sticky {
+.welcome-dir-sticky {
     position: sticky;
     top: var(--header-h);
-    min-height: calc(min(100vh, 100dvh) - var(--header-h));
+    height: calc(min(100vh, 100dvh) - var(--header-h));
+    min-height: 520px;
     display: flex;
-    align-items: center;
-    padding: clamp(20px, 3vw, 40px) 0;
+    align-items: stretch;
+    overflow: hidden;
 }
 
-.nursery-glance-sticky .wrap {
+.welcome-dir-sticky .wrap {
     width: 100%;
-}
-
-.nursery-cols {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 26px);
+    max-width: 1340px;
+    display: flex;
     align-items: stretch;
 }
 
-.nursery-col-right,
-.nursery-col-left {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: clamp(16px, 2.2vw, 26px);
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--ink) 6%, transparent);
-    will-change: transform, opacity;
-}
-
-.nursery-col-right {
-    border-top: 5px solid var(--teal);
-}
-
-.nursery-col-left {
-    border-top: 5px solid var(--gold);
-}
-
-.nursery-badge {
-    display: inline-block;
-    font-size: .82rem;
-    font-weight: 700;
-    padding: 3px 14px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--teal) 14%, var(--soft));
-    color: var(--teal);
-    border: 1px solid color-mix(in srgb, var(--teal) 32%, transparent);
-    margin-bottom: 10px;
-}
-
-.nursery-badge.alt-badge {
-    background: color-mix(in srgb, var(--gold) 18%, var(--soft));
-    color: var(--ink);
-    border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-}
-
-.nursery-points {
-    margin: 0;
-    padding-inline-start: 20px;
-    display: grid;
-    gap: 8px;
-    color: var(--muted);
-    font-size: clamp(0.9rem, 0.4vw + 0.8rem, 1rem);
-}
-
-.nursery-col-left h3 {
-    margin-bottom: 8px;
-}
-
-.nursery-col-left p {
-    color: var(--muted);
-    font-size: clamp(0.9rem, 0.4vw + 0.8rem, 1rem);
-}
-
-.nursery-shot-wrap {
-    margin-top: clamp(14px, 2vw, 24px);
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1.5px solid var(--line);
-    background: var(--surface);
-    box-shadow: 0 16px 38px color-mix(in srgb, var(--ink) 10%, transparent);
-    will-change: transform, opacity;
-}
-
-.nursery-shot-wrap img {
+.welcome-dir-3col {
     width: 100%;
-    max-height: min(38vh, 380px);
-    object-fit: cover;
-    display: block;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr 1.15fr;
+    gap: clamp(16px, 2.5vw, 36px);
+    align-items: center;
 }
 
-.nursery-step {
-    opacity: 0;
-    transform: translate3d(0, 32px, 0) scale(0.97);
+/* العمود الأول: العنوان الكبير باللون الذهبي */
+.wd-col-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.wd-col-title h2 {
+    color: var(--gold);
+    font-size: clamp(2rem, 3.6vw + 0.6rem, 3.65rem);
+    line-height: 1.15;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* العمود الثاني: صورة المديرة تظهر أولاً ومرتكزة على أسفل الشاشة تماماً */
+.wd-col-photo {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+}
+
+.wd-photo-step {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    will-change: transform, opacity;
+}
+
+.welcome-dir-cutout {
+    display: block;
+    height: min(84%, 640px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+    user-select: none;
+}
+
+/* العمود الثالث: النص المائل والتوقيع */
+.wd-col-quote {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.wd-quote-step {
+    will-change: transform, opacity;
+}
+
+.wd-col-quote p {
+    font-style: italic;
+    color: #e9e3d5;
+    font-size: clamp(0.95rem, 0.45vw + 0.85rem, 1.12rem);
+    line-height: 1.75;
+    margin: 0 0 12px;
+}
+
+.welcome-dir-sign {
+    margin-top: 6px;
+}
+
+.welcome-dir-sign strong {
+    display: block;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.welcome-dir-sign span {
+    display: block;
+    color: #b8b09c;
+    font-size: 0.88rem;
+    margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+    .welcome-dir-stage {
+        min-height: auto;
+    }
+
+    .welcome-dir-sticky {
+        position: relative;
+        top: 0;
+        height: auto;
+        min-height: 0;
+        padding-top: 42px;
+        padding-bottom: 0;
+    }
+
+    .welcome-dir-3col {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .wd-col-title {
+        justify-content: center;
+    }
+
+    .wd-col-quote {
+        order: 2;
+        align-items: center;
+    }
+
+    .wd-col-photo {
+        order: 3;
+        height: auto;
+        margin-top: 10px;
+    }
+
+    .wd-photo-step {
+        height: auto;
+    }
+
+    .welcome-dir-cutout {
+        height: auto;
+        max-height: 420px;
+        max-width: 80%;
+    }
 }
 
 /* Placeholders & Images */
@@ -516,37 +682,6 @@ button:focus-visible {
     object-fit: cover;
     z-index: 1;
     display: block;
-}
-
-/* Hero Section Without Photos (Gradient Only) — كما في الصورة */
-.hero.hero-gradient {
-    position: relative;
-    min-height: min(74vh, 640px);
-    display: flex;
-    align-items: center;
-    color: #fff;
-    background: linear-gradient(135deg, #1f5c52 0%, #2c7d6f 55%, #c8963e 100%);
-    overflow: hidden;
-}
-
-.hero.hero-gradient::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, #00000080, #00000014 70%);
-    pointer-events: none;
-}
-
-.hero .wrap {
-    position: relative;
-    z-index: 2;
-    padding-block: clamp(40px, 6vw, 72px);
-    animation: rise .8s both;
-}
-
-.hero p {
-    font-size: clamp(1rem, 0.7vw + 0.85rem, 1.3rem);
-    max-width: 54ch;
 }
 
 .row {
@@ -739,6 +874,142 @@ html[dir="rtl"] .split .ph {
     z-index: 2;
 }
 
+/* قسم القبول التعريفي */
+.admissions-teaser {
+    position: relative;
+    background: color-mix(in srgb, var(--navy) 92%, #000);
+    color: #f6f1e4;
+    overflow: hidden;
+}
+
+.admissions-teaser::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--gold) 20%, transparent) 0, transparent 55%);
+    pointer-events: none;
+}
+
+.admissions-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(26px, 4vw, 58px);
+    align-items: center;
+}
+
+.admissions-teaser h2 {
+    color: #fff;
+}
+
+.admissions-teaser p {
+    color: #d8cfb8;
+}
+
+.btn.arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn.arrow::after {
+    content: "←";
+    font-weight: 700;
+}
+
+html[dir="ltr"] .btn.arrow::after {
+    content: "→";
+}
+
+@media (max-width: 800px) {
+    .admissions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* قسم المراحل الدراسية */
+.duo-section {
+    background: color-mix(in srgb, var(--soft) 45%, var(--bg));
+}
+
+.duo-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+    margin-top: 22px;
+}
+
+.duo-panel {
+    position: relative;
+    display: block;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    background: var(--navy);
+}
+
+.duo-panel .ph {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    border-radius: 0;
+}
+
+.duo-panel .ph img {
+    transition: transform .7s ease;
+}
+
+.duo-panel:hover .ph img {
+    transform: scale(1.06);
+}
+
+.duo-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #000c, #0000 58%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.duo-cap {
+    position: absolute;
+    z-index: 3;
+    inset: auto 0 0 0;
+    padding: clamp(16px, 2.4vw, 28px);
+    font-family: 'Reem Kufi', Cairo, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1.8vw + 0.9rem, 1.9rem);
+}
+
+.duo-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 26px;
+}
+
+.duo-accred {
+    margin: 0;
+    max-width: 54ch;
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+@media (max-width: 800px) {
+    .duo-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .duo-panel {
+        aspect-ratio: 16/11;
+    }
+}
+
 .pt {
     position: absolute;
     z-index: 3;
@@ -756,7 +1027,7 @@ html[dir="rtl"] .split .ph {
     margin-bottom: .3em;
 }
 
-/* Roots في لمحة — 7 صور بتمرير متوازي انسيابي */
+/* Roots في لمحة */
 .hl2 {
     position: relative;
     background: #0a2340;
@@ -937,7 +1208,6 @@ dd {
     word-break: break-word;
 }
 
-/* نموذج القبول وحجز الزيارة داخل صفحة التواصل فقط */
 .adm-form {
     margin-top: 24px;
     padding-top: 20px;
@@ -998,7 +1268,7 @@ dd {
 }
 
 footer {
-    background: #16231f;
+    background: color-mix(in srgb, var(--navy) 94%, #000);
     color: #e9efe9;
     padding: clamp(36px, 4.5vw, 52px) 0 24px;
 }
@@ -1030,6 +1300,33 @@ footer .cp {
     padding-top: 16px;
     font-size: .9rem;
     opacity: .8;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+footer .cp-social {
+    display: flex;
+    gap: 14px;
+}
+
+footer .cp-social a {
+    display: inline-flex;
+    color: inherit;
+    opacity: .85;
+    transition: opacity .2s ease, color .2s ease;
+}
+
+footer .cp-social a:hover {
+    opacity: 1;
+    color: var(--gold);
+}
+
+footer .cp-social svg {
+    width: 18px;
+    height: 18px;
 }
 
 @keyframes rise {
@@ -1044,14 +1341,12 @@ footer .cp {
     }
 }
 
-/* الشاشات الكبيرة جداً (4K / Ultrawide) */
 @media (min-width: 1600px) {
     :root {
         --container-max: 1380px;
     }
 }
 
-/* الشاشات ذات الارتفاع المنخفض أو الوضع الأفقي للموبايل */
 @media (max-height: 700px) and (orientation: landscape) {
     :root {
         --header-h: 62px;
@@ -1064,18 +1359,6 @@ footer .cp {
 
     .video-stage-sticky {
         min-height: 240px;
-    }
-
-    .nursery-glance-section {
-        min-height: 210vh;
-    }
-
-    .nursery-glance-sticky {
-        padding: 16px 0;
-    }
-
-    .nursery-shot-wrap img {
-        max-height: 210px;
     }
 
     .hstage {
@@ -1099,23 +1382,21 @@ footer .cp {
         display: none;
     }
 
-    .nursery-glance-section {
+    .welcome-dir-stage {
         min-height: auto;
     }
 
-    .nursery-glance-sticky {
+    .welcome-dir-sticky {
         position: relative;
         top: 0;
+        height: auto;
         min-height: 0;
     }
 
-    .nursery-step {
-        opacity: 1;
-        transform: none;
-    }
-
-    .hero .wrap {
-        animation: none;
+    .wd-photo-step,
+    .wd-quote-step {
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     .hc,
@@ -1134,7 +1415,6 @@ footer .cp {
     }
 }
 
-/* التابلت والموبايل */
 @media (max-width: 800px) {
     :root {
         --header-h: 108px;
@@ -1147,14 +1427,6 @@ footer .cp {
 
     .video-stage-sticky {
         min-height: 260px;
-    }
-
-    .nursery-cols {
-        grid-template-columns: 1fr;
-    }
-
-    .nursery-shot-wrap img {
-        max-height: min(32vh, 280px);
     }
 
     .split {
@@ -1209,7 +1481,7 @@ footer .cp {
     }
 
     .brand img {
-        height: 32px;
+        height: 34px;
     }
 
     .acts {
@@ -1231,7 +1503,6 @@ footer .cp {
     }
 }
 
-/* الموبايلات الصغيرة جداً */
 @media (max-width: 460px) {
     :root {
         --header-h: 112px;
