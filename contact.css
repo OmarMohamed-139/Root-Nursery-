@@ -1,0 +1,498 @@
+/* تصميم صفحة القبول والتواصل المطابق للتخطيط المرجعي بألوان Roots */
+.ct-main {
+    background: var(--navy);
+    color: #f6f1e4;
+}
+
+/* بانر علوي بصورة ساحة ألعاب وأطفال */
+.ct-banner {
+    position: relative;
+    height: clamp(240px, 38vw, 400px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: color-mix(in srgb, var(--navy) 85%, #000);
+}
+
+.ct-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ct-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(6, 20, 46, 0.78) 0%, rgba(6, 20, 46, 0.35) 55%, rgba(6, 20, 46, 0.25) 100%);
+    pointer-events: none;
+}
+
+.ct-banner-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-inline: clamp(20px, 6vw, 90px);
+}
+
+.ct-banner h1 {
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw + 0.6rem, 3.4rem);
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* شريط التنقل الفرعي */
+.ct-subnav {
+    background: color-mix(in srgb, var(--navy) 94%, #06132b);
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ct-subnav-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(16px, 3vw, 42px);
+    min-height: 54px;
+    white-space: nowrap;
+}
+
+.ct-subnav-list a {
+    position: relative;
+    text-decoration: none;
+    color: #e6dfd0;
+    font-size: clamp(0.86rem, 0.3vw + 0.78rem, 0.96rem);
+    font-weight: 600;
+    padding-block: 14px;
+    transition: color 0.2s ease;
+}
+
+.ct-subnav-list a:hover,
+.ct-subnav-list a.on {
+    color: #ffffff;
+}
+
+.ct-subnav-list a.on::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px 2px 0 0;
+}
+
+/* بطاقة معلومات التبويب الفرعي عند اختيار قسم غير النموذج */
+.ct-info-strip {
+    display: none;
+    padding-top: 26px;
+    background: var(--navy);
+}
+
+.ct-info-strip.is-open {
+    display: block;
+}
+
+.ct-info-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.ct-info-card h3 {
+    margin: 0 0 6px;
+    color: var(--gold);
+}
+
+.ct-info-card p {
+    margin: 0;
+    color: #e9e3d5;
+    font-size: 0.94rem;
+}
+
+/* منطقة النموذج الرئيسية */
+.ct-form-stage {
+    padding: clamp(38px, 5vw, 68px) 0 clamp(48px, 6vw, 82px);
+    background: var(--navy);
+}
+
+.ct-container {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding-inline: var(--container-px);
+}
+
+.ct-stage-title {
+    text-align: center;
+    color: var(--gold);
+    font-size: clamp(1.7rem, 2.8vw + 0.6rem, 2.5rem);
+    margin: 0 0 clamp(26px, 3.5vw, 40px);
+}
+
+/* مؤشر الخطوات الأربع */
+.ct-stepper {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.ct-stepper::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    inset-inline: 12.5%;
+    height: 2px;
+    background: color-mix(in srgb, var(--gold) 45%, transparent);
+    z-index: 0;
+}
+
+.ct-step {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #cfc6b2;
+    font: 600 0.85rem/1.35 Cairo, Tahoma, sans-serif;
+    transition: color 0.25s ease;
+}
+
+.ct-step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--navy) 70%, #162e59);
+    border: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    color: var(--gold);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.ct-step-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ct-step.is-active .ct-step-icon,
+.ct-step.is-done .ct-step-icon {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #231807;
+}
+
+.ct-step.is-active .ct-step-icon {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+.ct-step.is-active .ct-step-label {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* حقول النموذج وضوابط التحقق */
+.ct-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ct-panel {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ct-panel.is-active {
+    display: flex;
+}
+
+.ct-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ct-field label {
+    color: #f3ece0;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, #ffffff 36%, transparent);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    font: 400 0.95rem/1.5 Cairo, Tahoma, sans-serif;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ct-field select option {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+    color: rgba(235, 228, 212, 0.58);
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.ct-field.is-invalid input,
+.ct-field.is-invalid select,
+.ct-field.is-invalid textarea {
+    border-color: #ff7a72;
+    background: rgba(255, 122, 114, 0.08);
+    box-shadow: 0 0 0 3px rgba(255, 122, 114, 0.16);
+}
+
+.ct-field-error {
+    min-height: 18px;
+    color: #ff948e;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: block;
+}
+
+.ct-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* صندوق الإقرار والملخص */
+.ct-declaration-box {
+    padding: clamp(18px, 2.5vw, 28px);
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ct-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    color: #f3ece0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.ct-check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--gold);
+    flex-shrink: 0;
+}
+
+.ct-summary {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px dashed color-mix(in srgb, var(--gold) 40%, transparent);
+    color: #e6dfd0;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+.ct-submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* أزرار الشكل البيضاوي المطابقة للصورة */
+.ct-pill-btn {
+    min-width: 150px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 0;
+    font: 700 0.94rem/1.4 Cairo, Tahoma, sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.ct-pill-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+.ct-pill-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ct-btn-muted {
+    background: #8c7b59;
+    color: #241b0c;
+}
+
+.ct-btn-primary {
+    background: var(--gold);
+    color: #241b0c;
+}
+
+.ct-btn-teal {
+    background: var(--teal);
+    color: #ffffff;
+}
+
+.ct-nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.adm-status {
+    margin: 4px 0 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.adm-status.is-error {
+    color: #ff8b84;
+}
+
+.adm-status.is-success {
+    color: #7ee2cb;
+}
+
+/* القسم السفلي بمحاذاة الصورة الثانية */
+.ct-bottom-contact {
+    background: color-mix(in srgb, var(--navy) 88%, #071633);
+    border-top: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+    padding: clamp(36px, 4.5vw, 56px) 0;
+}
+
+.ct-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 440px) 1fr;
+    gap: clamp(24px, 4vw, 52px);
+    align-items: center;
+}
+
+.ct-campus-photo {
+    aspect-ratio: 16 / 10;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.ct-campus-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ct-contact-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-width: 210px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--gold);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ct-contact-pill:hover {
+    background: var(--gold);
+    color: #241b0c;
+}
+
+.ct-bottom-desc {
+    color: #dfd8c8;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin: 0 0 14px;
+    max-width: 58ch;
+}
+
+.ct-direct-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.9rem;
+    color: var(--gold);
+}
+
+.ct-direct-meta a {
+    text-decoration: none;
+}
+
+.ct-direct-meta a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+    .ct-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .ct-stepper::before {
+        display: none;
+    }
+
+    .ct-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-info-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ct-pill-btn {
+        min-width: 120px;
+        padding: 9px 18px;
+    }
+}

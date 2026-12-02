@@ -1,5 +1,5 @@
 (function () {
-    const ids = ['home', 'about', 'activities', 'contact'];
+    const ids = ['home', 'about', 'activities'];
     const titles = {
         ar: 'حضانة Roots | جذور قوية ومستقبل مشرق',
         en: 'Roots Nursery | Strong roots, bright future'
@@ -218,34 +218,6 @@
     document.querySelectorAll('.lsw button').forEach((btn) => {
         btn.addEventListener('click', () => setLang(btn.dataset.l));
     });
-
-    /* نموذج القبول وحجز الزيارة في صفحة التواصل */
-    const admissionsForm = document.getElementById('admissionsForm');
-    const admStatus = document.getElementById('admStatus');
-    if (admissionsForm) {
-        admissionsForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const isEn = document.documentElement.lang === 'en';
-            const parentName = document.getElementById('parentName')?.value.trim() || '';
-            const phoneNum = document.getElementById('phoneNum')?.value.trim() || '';
-            const childAge = document.getElementById('childAge')?.value || '';
-            const visitDate = document.getElementById('visitDate')?.value || '';
-            const admNotes = document.getElementById('admNotes')?.value.trim() || '';
-
-            const text = isEn
-                ? `Hello Roots Nursery, I would like to book a tour / inquire about admissions.\nParent: ${parentName}\nPhone: ${phoneNum}\nAge group: ${childAge}${visitDate ? `\nPreferred date: ${visitDate}` : ''}${admNotes ? `\nNotes: ${admNotes}` : ''}`
-                : `مرحبًا حضانة Roots، أرغب في حجز زيارة / الاستفسار عن القبول.\nولي الأمر: ${parentName}\nالهاتف: ${phoneNum}\nالفئة العمرية: ${childAge}${visitDate ? `\nموعد الزيارة: ${visitDate}` : ''}${admNotes ? `\nملاحظات: ${admNotes}` : ''}`;
-
-            const waUrl = 'https://wa.me/201000000000?text=' + encodeURIComponent(text);
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
-
-            if (admStatus) {
-                admStatus.textContent = isEn
-                    ? 'WhatsApp message prepared. If it did not open, message +20 100 000 0000.'
-                    : 'تم تجهيز رسالة واتساب. إذا لم تفتح تلقائيًا يمكنك التواصل على +20 100 000 0000.';
-            }
-        });
-    }
 
     /* Scroll-Driven Parallax Highlights ("Roots في لمحة") */
     const section = document.getElementById('glanceSection');
