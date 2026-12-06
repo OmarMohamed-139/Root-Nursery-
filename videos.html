@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Story Tree | Roots Nursery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600&family=Fraunces:opsz,wght@9..144,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="videos.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="index.html#home">
+                <img src="roots logo.png" alt="Roots Nursery Logo">
+            </a>
+            <nav id="nav" aria-label="Primary Navigation">
+                <a href="index.html#home">
+                    <ar>الرئيسية</ar>
+                    <en>Home</en>
+                </a>
+                <a href="index.html#about">
+                    <ar>من نحن</ar>
+                    <en>About Us</en>
+                </a>
+                <a href="programs.html">
+                    <ar>البرامج</ar>
+                    <en>Programs</en>
+                </a>
+                <a href="videos.html" class="on" aria-current="page">
+                    <ar>شجرة الحكايات</ar>
+                    <en>Story Tree</en>
+                </a>
+                <a href="index.html#activities">
+                    <ar>الأنشطة</ar>
+                    <en>Activities</en>
+                </a>
+                <a href="contact.html">
+                    <ar>القبول والتواصل</ar>
+                    <en>Admissions &amp; Contact</en>
+                </a>
+            </nav>
+            <div class="acts">
+                <a class="pill gold" href="contact.html">
+                    <ar>احجز زيارة</ar>
+                    <en>Book a tour</en>
+                </a>
+                <div class="lsw" role="group" aria-label="Language">
+                    <button type="button" data-l="ar" aria-pressed="false">العربية</button>
+                    <button type="button" data-l="en" class="on" aria-pressed="true">English</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="tree-world">
+        <div class="tree-sky" aria-hidden="true">
+            <span class="firefly f1"></span>
+            <span class="firefly f2"></span>
+            <span class="firefly f3"></span>
+            <span class="firefly f4"></span>
+            <span class="firefly f5"></span>
+            <span class="firefly f6"></span>
+        </div>
+
+        <section class="wrap tree-hud">
+            <div>
+                <h1>
+                    <ar>شجرة الحكايات</ar>
+                    <en>The Story Tree</en>
+                </h1>
+                <p class="tree-sub">
+                    <ar>المس أي ثمرة مضيئة على الشجرة لتتفتح حكايتها.</ar>
+                    <en>Tap any glowing fruit on the tree to open its story.</en>
+                </p>
+            </div>
+
+            <div class="tree-meters">
+                <div class="star-jar" aria-live="polite">
+                    <span class="star-jar-icon" aria-hidden="true">★</span>
+                    <strong id="starCount">0</strong>
+                </div>
+                <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true">
+                    <ar>الصوت: يعمل</ar>
+                    <en>Sound: On</en>
+                </button>
+            </div>
+        </section>
+
+        <section class="wrap canopy-stage">
+            <div class="canopy" id="canopy">
+                <svg class="tree-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="canopyGlow" cx="50%" cy="40%" r="48%">
+                            <stop offset="0%" stop-color="#1f5c52" stop-opacity="0.52" />
+                            <stop offset="65%" stop-color="#1f5c52" stop-opacity="0.16" />
+                            <stop offset="100%" stop-color="#0a1f44" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <circle cx="500" cy="235" r="245" fill="url(#canopyGlow)" />
+                    <path
+                        d="M472 560 C478 445 482 365 468 290 C410 255 315 245 215 215 M528 560 C522 445 518 365 532 290 C595 250 690 235 790 205 M500 330 C500 245 495 170 500 95 M478 360 C410 355 335 375 265 405 M522 360 C595 350 675 370 745 402"
+                        fill="none" stroke="#c8963e" stroke-width="11" stroke-linecap="round" stroke-opacity="0.48" />
+                    <path d="M455 560 Q500 445 545 560 Z" fill="#c8963e" fill-opacity="0.22" />
+                </svg>
+
+                <div class="heart-lens" id="heartLens">
+                    <div class="heart-ring" aria-hidden="true"></div>
+                    <div class="heart-screen" id="heartScreen"></div>
+                </div>
+
+                <div class="fruits-layer" id="fruitsLayer"></div>
+            </div>
+        </section>
+
+        <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="grid">
+                <div>
+                    <h3>Roots</h3>
+                    <p>
+                        <ar>جذور قوية ومستقبل مشرق.</ar>
+                        <en>Strong roots, bright future.</en>
+                    </p>
+                </div>
+                <div>
+                    <h3>
+                        <ar>روابط</ar>
+                        <en>Links</en>
+                    </h3>
+                    <a href="index.html#about">
+                        <ar>من نحن</ar>
+                        <en>About Us</en>
+                    </a>
+                    <a href="programs.html">
+                        <ar>البرامج</ar>
+                        <en>Programs</en>
+                    </a>
+                    <a href="videos.html">
+                        <ar>شجرة الحكايات</ar>
+                        <en>Story Tree</en>
+                    </a>
+                    <a href="contact.html">
+                        <ar>القبول والتواصل</ar>
+                        <en>Admissions &amp; Contact</en>
+                    </a>
+                </div>
+                <div>
+                    <h3>
+                        <ar>تواصل</ar>
+                        <en>Contact</en>
+                    </h3>
+                    <a href="https://wa.me/972592998887" dir="ltr">+972 592 998 887</a>
+                    <a href="mailto:roots.private.school@outlook.com">roots.private.school@outlook.com</a>
+                </div>
+            </div>
+            <div class="cp">
+                <span>
+                    <ar>© حضانة Roots — جميع الحقوق محفوظة</ar>
+                    <en>© Roots Nursery. All rights reserved.</en>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="videos.js" defer></script>
+</body>
+
+</html>
