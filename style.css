@@ -1523,3 +1523,21 @@ footer .cp-social svg {
         font-size: .8rem;
     }
 }
+
+/* زرار بوابة الأهل والمعلمات (الداش بورد) */
+.pill.portal { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dfae5a; }
+.pill.portal svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (min-width: 1000px) {
+    header nav { gap: 6px; }
+    header nav a { padding-inline: 12px; }
+}
+/* الأيقونة بس في الإنجليزي وعلى الشاشات الأصغر، والاسم كامل في آخر الصفحة */
+html[lang="en"] .pill.portal { padding: 0; width: 38px; height: 38px; min-height: 0; border-radius: 50%; flex: none; }
+html[lang="en"] .pill.portal en { display: none !important; }
+@media (max-width: 1160px) {
+    .pill.portal { padding: 0; width: 38px; height: 38px; min-height: 0; border-radius: 50%; flex: none; }
+    .pill.portal ar { display: none !important; }
+}
+@media (max-width: 370px) {
+    .pill.portal { display: none; }
+}
