@@ -8,53 +8,65 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600&family=Fraunces:opsz,wght@9..144,600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4d5e3d3c">
+    <link rel="stylesheet" href="style.css?v=31f81e64">
+    <link rel="stylesheet" href="nav.css?v=64be5299">
     <link rel="stylesheet" href="contact.css">
 </head>
 
 <body>
-    <header>
-        <div class="wrap">
-            <a class="brand" href="index.html#home">
-                <img src="roots logo.png" alt="Roots Nursery Logo">
+    <header class="nb">
+        <div class="wrap nb-row">
+            <a class="nb-brand" href="index.html#home">
+                <img src="roots-logo.png" width="454" height="132" alt="Roots Nursery">
             </a>
-            <nav id="nav" aria-label="Primary Navigation">
-                <a href="index.html#home">
-                    <ar>الرئيسية</ar>
-                    <en>Home</en>
-                </a>
-                <a href="index.html#about">
-                    <ar>من نحن</ar>
-                    <en>About Us</en>
-                </a>
-                <a href="programs.html">
-                    <ar>البرامج</ar>
-                    <en>Programs</en>
-                </a>
-                <a href="index.html#activities">
-                    <ar>الأنشطة</ar>
-                    <en>Activities</en>
-                </a>
-                <a href="contact.html" class="on" aria-current="page">
-                    <ar>القبول والتواصل</ar>
-                    <en>Admissions &amp; Contact</en>
-                </a>
-            </nav>
-            <div class="acts">
-                <a class="pill gold" href="#book-tour" id="headerBookTourBtn">
-                    <ar>احجز زيارة</ar>
-                    <en>Book a tour</en>
-                </a>
-                <a class="pill portal" href="https://omarmohamed-139.github.io/Root.OS/" title="بوابة الأهل والمعلمات | Parent &amp; teacher portal">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>
-                    <ar>بوابة الأهل</ar>
-                    <en>Parent portal</en>
-                </a>
-                <div class="lsw" role="group" aria-label="Language">
-                    <button type="button" data-l="ar" aria-pressed="false">العربية</button>
-                    <button type="button" data-l="en" class="on" aria-pressed="true">English</button>
+            <div class="nb-menu" id="siteMenu">
+                <nav id="nav" class="nb-links" aria-label="Primary Navigation">
+                    <a href="index.html#home">
+                        <ar>الرئيسية</ar>
+                        <en>Home</en>
+                    </a>
+                    <a href="index.html#about">
+                        <ar>من نحن</ar>
+                        <en>About Us</en>
+                    </a>
+                    <a href="programs.html">
+                        <ar>البرامج</ar>
+                        <en>Programs</en>
+                    </a>
+                    <a href="videos.html">
+                        <ar>شجرة الحكايات</ar>
+                        <en>Story Tree</en>
+                    </a>
+                    <a href="index.html#activities">
+                        <ar>الأنشطة</ar>
+                        <en>Activities</en>
+                    </a>
+                    <a href="contact.html" class="on" aria-current="page">
+                        <ar>القبول والتواصل</ar>
+                        <en>Admissions &amp; Contact</en>
+                    </a>
+                </nav>
+                <div class="nb-tools">
+                    <a class="nb-portal" href="https://omarmohamed-139.github.io/Root.OS/" title="بوابة الأهل والمعلمات | Parent &amp; teacher portal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>
+                        <span class="nb-portal-text">
+                            <ar>بوابة الأهل</ar>
+                            <en>Parent portal</en>
+                        </span>
+                    </a>
+                    <div class="lsw" role="group" aria-label="اللغة | Language">
+                        <button type="button" data-l="ar" lang="ar" aria-pressed="false">عربي</button>
+                        <button type="button" data-l="en" lang="en" class="on" aria-pressed="true">EN</button>
+                    </div>
                 </div>
             </div>
+            <a class="nb-cta" href="#book-tour" id="headerBookTourBtn">
+                <ar>احجز زيارة</ar>
+                <en>Book a tour</en>
+            </a>
+            <button class="nb-burger" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="القائمة | Menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </header>
 
@@ -483,6 +495,7 @@
     </footer>
 
     <script src="contact.js" defer></script>
+    <script src="nav.js?v=bd9e7b11" defer></script>
 </body>
 
 </html>

@@ -10,7 +10,7 @@
     --line: #e6dcc8;
     --soft: #f3e9d4;
     --onteal: #fff;
-    --header-h: 76px;
+    --header-h: 72px;
     --container-max: 1180px;
     --container-px: clamp(14px, 3vw, 32px);
     --dir: 1;
@@ -139,151 +139,10 @@ a {
     padding-inline: var(--container-px);
 }
 
-/* Navbar */
-header {
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
-    z-index: 50;
-    background: color-mix(in srgb, var(--navy) 96%, #000);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, .3);
-    color: #f6f1e4;
-}
-
-header .wrap {
-    display: flex;
-    align-items: center;
-    gap: clamp(8px, 1.4vw, 16px);
-    min-height: var(--header-h);
-    flex-wrap: wrap;
-}
-
-.brand {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    max-width: 175px;
-}
-
-.brand img {
-    height: clamp(34px, 3.2vw, 42px);
-    max-width: 100%;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    transform: none;
-    mix-blend-mode: screen;
-    filter: contrast(1.12) brightness(1.06);
-}
-
-nav {
-    display: flex;
-    gap: 8px;
-    margin-inline: auto;
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-header nav a {
-    text-decoration: none;
-    padding: 6px 15px;
-    font-size: clamp(0.84rem, 0.35vw + 0.75rem, 0.96rem);
-    font-weight: 600;
-    color: #f6f1e4;
-    background: transparent;
-    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-    border-radius: 999px;
-    transition: background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
-}
-
-header nav a:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #241a08;
-    transform: translateY(-1px);
-}
-
-header nav a.on {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #241a08;
-}
-
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 2px;
-}
-
-.acts {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 4px 15px;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-    background: transparent;
-    color: #f6f1e4;
-    font: 600 .88rem Cairo, Tahoma, sans-serif;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background .25s ease, border-color .25s ease, filter .25s ease, color .25s ease;
-}
-
-.pill:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #241a08;
-}
-
-.pill.gold {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #2a2622;
-}
-
-.pill.gold:hover {
-    filter: brightness(1.05);
-}
-
-.lsw {
-    display: inline-flex;
-    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-    border-radius: 999px;
-    overflow: hidden;
-    background: transparent;
-    flex-shrink: 0;
-}
-
-.lsw button {
-    background: transparent;
-    color: #f6f1e4;
-    border: 0;
-    padding: 4px 12px;
-    font: 600 .86rem Cairo, Tahoma, sans-serif;
-    cursor: pointer;
-    transition: background .25s ease, color .25s ease;
-}
-
-.lsw button.on {
-    background: var(--gold);
-    color: #241a08;
-}
-
-.lsw button:not(.on):hover {
-    background: color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 /* Buttons & Pages */
@@ -1417,7 +1276,7 @@ footer .cp-social svg {
 
 @media (max-width: 800px) {
     :root {
-        --header-h: 108px;
+        --header-h: 64px;
     }
 
     .video-stage-section {
@@ -1441,20 +1300,6 @@ footer .cp-social svg {
         min-height: 220px;
     }
 
-    nav {
-        margin-inline-start: 0;
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        flex-wrap: nowrap;
-        padding-bottom: 2px;
-    }
-
-    nav a {
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-
     section.blk {
         padding: 38px 0;
     }
@@ -1474,70 +1319,15 @@ footer .cp-social svg {
     .hc.is-lead {
         width: min(320px, 80vw);
     }
-
-    header .wrap {
-        padding-block: 8px;
-        gap: 8px;
-    }
-
-    .brand img {
-        height: 34px;
-    }
-
-    .acts {
-        margin-inline-start: auto;
-    }
-
-    header nav {
-        order: 3;
-        margin-inline-start: 0;
-    }
-
-    .lsw {
-        order: 0;
-        margin-inline-start: 0;
-    }
-
-    .pill {
-        padding: 3px 11px;
-    }
 }
 
 @media (max-width: 460px) {
     :root {
-        --header-h: 112px;
+        --header-h: 64px;
     }
 
     dl {
         grid-template-columns: 1fr;
         gap: 6px;
     }
-
-    .pill.gold {
-        padding-inline: 10px;
-        font-size: .82rem;
-    }
-
-    .lsw button {
-        padding: 4px 9px;
-        font-size: .8rem;
-    }
-}
-
-/* زرار بوابة الأهل والمعلمات (الداش بورد) */
-.pill.portal { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dfae5a; }
-.pill.portal svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-@media (min-width: 1000px) {
-    header nav { gap: 6px; }
-    header nav a { padding-inline: 12px; }
-}
-/* الأيقونة بس في الإنجليزي وعلى الشاشات الأصغر، والاسم كامل في آخر الصفحة */
-html[lang="en"] .pill.portal { padding: 0; width: 38px; height: 38px; min-height: 0; border-radius: 50%; flex: none; }
-html[lang="en"] .pill.portal en { display: none !important; }
-@media (max-width: 1160px) {
-    .pill.portal { padding: 0; width: 38px; height: 38px; min-height: 0; border-radius: 50%; flex: none; }
-    .pill.portal ar { display: none !important; }
-}
-@media (max-width: 370px) {
-    .pill.portal { display: none; }
 }
