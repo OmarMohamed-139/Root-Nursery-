@@ -69,10 +69,10 @@ const KB = [
 
 const UI = {
   ar: { hi: 'يا هلا! أنا {name}، المساعد الآلي لحضانة روتس. اسألني.', talk: 'تكلم مع {name}', ask: 'اسأل {name}', dialing: 'جاري الاتصال...', speak: 'تفضل، أسمعك', hang: 'إنهاء المكالمة', bye: 'شكرًا على اتصالك! نشوفك في روتس.', nocall: 'المكالمة غير متاحة الحين، اكتب سؤالك وأرد عليك.', nomic: 'أحتاج إذن المايك عشان أسمعك، أو اكتب سؤالك.',
-    listen: 'أسمعك... اضغط إذا خلصت', stop: 'أوقف الكلام', think: 'لحظة', ph: 'اكتب سؤالك', send: 'إرسال', type: 'اكتب بدل الكلام', topics: 'المواضيع', close: 'إغلاق', menu: 'المواضيع', more: 'اعرف أكثر', contact: 'تواصل مع القبول', other: 'English', mute: 'ما سمعت شي، جرّب مرة ثانية أو اكتب سؤالك.', on: 'تشغيل الصوت التجريبي', off: 'إيقاف الصوت',
+    listen: 'أسمعك... اضغط إذا خلصت', stop: 'أوقف الكلام', think: 'لحظة', ph: 'اكتب سؤالك', send: 'إرسال', type: 'اكتب بدل الكلام', topics: 'المواضيع', close: 'إغلاق', menu: 'أسئلة جاهزة', more: 'اعرف أكثر', contact: 'تواصل مع القبول', other: 'English', mute: 'ما سمعت شي، جرّب مرة ثانية أو اكتب سؤالك.', on: 'تشغيل الصوت التجريبي', off: 'إيقاف الصوت',
     unknown: 'ما عندي إجابة مؤكدة على هالسؤال، وفريق القبول يقدر يفيدك فيه.', young: 'برامجنا تبدأ من عمر سنة. ننتظركم إذا كبر شوي!', older: 'برامجنا إلى عمر 5 سنوات. اسأل فريق القبول إذا تحتاج مساعدة.' },
   en: { hi: 'Hello, I’m {name}, the automated helper for Roots Nursery. Ask me anything.', talk: 'Talk to {name}', dialing: 'Connecting...', speak: 'Go ahead, I’m listening', hang: 'End call', bye: 'Thanks for calling! See you at Roots.', nocall: 'Calls aren’t available right now. Type your question instead.', nomic: 'I need microphone access to hear you, or type your question.', ask: 'Ask {name}', listen: 'Listening... tap when done', stop: 'Stop talking', think: 'One moment', ph: 'Type your question', send: 'Send', type: 'Type instead', topics: 'Topics',
-    close: 'Close', menu: 'Topics', more: 'Learn more', contact: 'Contact admissions', other: 'العربية', mute: 'I didn’t catch that. Try again or type your question.', on: 'Turn test voice on', off: 'Turn voice off',
+    close: 'Close', menu: 'FAQs', more: 'Learn more', contact: 'Contact admissions', other: 'العربية', mute: 'I didn’t catch that. Try again or type your question.', on: 'Turn test voice on', off: 'Turn voice off',
     unknown: 'I don’t have a confirmed answer to that one, but the admissions team can help.',
     young: 'Our programs start at 1 year old. See you when they’re a bit bigger!', older: 'Our programs go up to 5 years old. The admissions team can advise you further.' }
 };
@@ -213,7 +213,8 @@ class Call {
     this.an = this.ctx.createAnalyser(); this.an.fftSize = 512; const c = this.ctx, hp = c.createBiquadFilter(), pr = c.createBiquadFilter(), cp = c.createDynamicsCompressor(), gn = c.createGain();
     hp.type = 'highpass'; hp.frequency.value = 75; pr.type = 'peaking'; pr.frequency.value = 3000; pr.Q.value = .8; pr.gain.value = 3; cp.threshold.value = -22; cp.ratio.value = 3; cp.attack.value = .004; cp.release.value = .16; gn.gain.value = 1.15;
     this.an.connect(hp); hp.connect(pr); pr.connect(cp); cp.connect(gn); gn.connect(c.destination); this.buf = new Float32Array(512);
-    const ws = this.ws = new WebSocket(this.url); ws.binaryType = 'arraybuffer';
+    let cx = null; if (CONFIG.place && window.ahmedContext) try { cx = await window.ahmedContext(); } catch (e) {} if (this.dead) return this.end();
+    const ws = this.ws = new WebSocket(this.url + (cx ? '&ctx=1' : '')); ws.binaryType = 'arraybuffer'; ws.onopen = () => { if (cx) ws.send(JSON.stringify({ auth: cx })); };
     ws.onmessage = async e => { let m; try { m = JSON.parse(typeof e.data === 'string' ? e.data : new TextDecoder().decode(e.data)); } catch (x) { return; } this.msg(m); };
     ws.onclose = () => { if (!this.dead) { this.end(); this.on.end(this.live ? 'closed' : 'failed'); } };
     this.wait = setTimeout(() => { if (!this.live) ws.close(); }, 12000);
@@ -251,7 +252,7 @@ svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 .lang{position:relative;direction:ltr;display:grid;grid-template-columns:1fr 1fr;align-items:center;width:104px;min-height:44px;padding:4px;border-radius:24px;font-weight:700;font-size:14px}.lang span{position:relative;z-index:1;text-align:center;transition:color .2s}.lang::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:20px;background:#dfae5a;transition:transform .25s}.lang[data-v=en]::before{transform:translateX(100%)}.lang[data-v=ar] span:first-child,.lang[data-v=en] span:last-child{color:#1b1406}@media(prefers-reduced-motion:reduce){.lang::before{transition:none}}@media(max-width:480px){.lang{width:88px;font-size:13px}}
 .pill{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:24px;font-weight:600;font-size:15px;white-space:nowrap}.pill svg{width:16px;height:16px;transition:transform .2s}[aria-expanded=true] svg{transform:rotate(180deg)}
 .gold{background:linear-gradient(135deg,#f2cf86,#dfae5a);color:#1b1406;box-shadow:0 6px 22px #dfae5a40}.glass{background:#ffffff17;border:1px solid #ffffff30}.glass:hover{background:#ffffff2e}
-.logo{flex:0 1 123px;min-width:0}.logo img{display:block;width:100%;height:auto}.top .pill,.top .rnd{flex:none}.top>div:last-child{flex:none}@media(max-width:480px){.top{padding:10px;gap:6px}.top .pill{padding:0 10px;font-size:14px;gap:4px}}
+.logo{flex:0 1 123px;min-width:0}.logo img{display:block;width:100%;height:auto}.top .pill,.top .rnd{flex:none}.top>div:last-child{flex:none}@media(max-width:480px){.top{padding:10px;gap:6px}.top .pill{padding:0 10px;font-size:13px;gap:3px}}
 .chips{position:absolute;top:66px;inset-inline:12px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-radius:26px;background:#0d2650f7;border:1px solid #ffffff30;box-shadow:0 24px 60px #000a}.chips button{min-height:50px;border-radius:18px;background:#ffffff14;font-weight:500;font-size:16px;padding:4px 10px}.chips button:hover{background:#ffffff2e}
 .view{position:relative;flex:1;width:100%;min-height:140px;cursor:pointer}.view .bot{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 86%,#0000);mask-image:linear-gradient(#000 86%,#0000)}
 .say{width:100%;padding:0 24px;text-align:center;min-height:116px;display:flex;flex-direction:column;justify-content:center}
@@ -378,7 +379,7 @@ class RootsAvatar extends HTMLElement {
   link(a) {
     if (!a) return;
     const href = a.contact ? (CONFIG.whatsapp ? 'https://wa.me/' + CONFIG.whatsapp : CONFIG.contactUrl) : a.link;
-    if (href && (!this.stage || this.hasAttribute('links') || href.startsWith('https'))) { const x = document.createElement('a'); x.href = href; x.textContent = UI[this.l][a.contact ? 'contact' : 'more']; this.$('.a').append(' ', x); }
+    if (href && (!this.stage || this.hasAttribute('links') || href.startsWith('https'))) { const x = document.createElement('a'); x.href = href; if (CONFIG.place) { x.target = '_blank'; x.rel = 'noopener'; } x.textContent = UI[this.l][a.contact ? 'contact' : 'more']; this.$('.a').append(' ', x); }
   }
   async say(a, q) {
     this.halt(); const run = this.run, text = this.fill(a.text), lines = text.match(/[^.!؟?]+(?:\d[.]\d[^.!؟?]*)*[.!؟?]*/g).map(s => s.trim()).filter(s => /[\p{L}\p{N}]/u.test(s));
