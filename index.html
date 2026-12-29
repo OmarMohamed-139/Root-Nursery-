@@ -13,8 +13,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600&family=Fraunces:opsz,wght@9..144,600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=18518c19">
-    <link rel="stylesheet" href="nav.css?v=b66103a1">
+    <link rel="stylesheet" href="style.css?v=ccb78e5f">
+    <link rel="stylesheet" href="nav.css?v=5642105a">
 </head>
 
 <body>
@@ -120,36 +120,42 @@
                             </svg>
                         </a>
                     </aside>
-                    <div class="hero-overlay" id="heroOverlay">
-                        <div class="hero-overlay-text on" data-slide="0">
-                            <div>
-                                <strong>
+                    <div class="hero" id="heroOverlay">
+                        <div class="wrap hero-in">
+                            <p class="hero-name">
+                                <ar>حضانة Roots</ar>
+                                <en>Roots Nursery</en>
+                            </p>
+                            <h1 class="hero-title">
+                                <span class="hero-line"><span>
                                     <ar>جذور قوية لطفلك</ar>
                                     <en>Strong Roots for Your Child</en>
-                                </strong>
-                                <span>
-                                    <ar>حضانة Roots</ar>
-                                    <en>Roots Nursery</en>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="hero-overlay-text" data-slide="1">
-                            <div>
-                                <strong>
+                                </span></span>
+                                <span class="hero-line"><span>
                                     <ar>ومستقبل رقمي مشرق</ar>
                                     <en>A Bright Digital Future</en>
-                                </strong>
-                                <span>
-                                    <ar>تأسيس اليوم.. لقادة الغد</ar>
-                                    <en>Building Today, Leading Tomorrow</en>
-                                </span>
+                                </span></span>
+                            </h1>
+                            <p class="hero-sub">
+                                <ar>تأسيس اليوم.. لقادة الغد</ar>
+                                <en>Building Today, Leading Tomorrow</en>
+                            </p>
+                            <div class="hero-cta">
+                                <a class="hero-btn" href="contact.html">
+                                    <ar>احجز زيارة</ar>
+                                    <en>Book a tour</en>
+                                </a>
+                                <a class="hero-btn glass" href="programs.html">
+                                    <ar>البرامج</ar>
+                                    <en>Programs</en>
+                                </a>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- سيكشن كلمة المديرة (Welcome From the Director) مطابق لتصميم وحركة الفيديو -->
+            <!-- سيكشن كلمة المديرة: جذور وفروع بترسم نفسها حوالين الصورة -->
             <section class="wd" id="welcomeDirectorSection" aria-labelledby="wdTitle">
                 <div class="wrap wd-grid">
                     <h2 class="wd-title" id="wdTitle">
@@ -157,7 +163,49 @@
                         <en>Welcome From the Director</en>
                     </h2>
                     <div class="wd-photo">
-                        <div class="wd-arch">
+                        <div class="wd-arch"><span class="wd-rays"></span></div>
+                        <svg class="wd-tree" viewBox="0 0 520 770" aria-hidden="true">
+                            <path class="root" pathLength="1" stroke-width="2.5" style="--d:0.10s" d="M247 608C241 612 224 628 208 634C192 640 169 639 149 643C130 646 109 652 93 657C76 662 58 671 51 674"/>
+                            <path class="root" pathLength="1" stroke-width="3.5" style="--d:0.22s" d="M252 608C247 615 234 638 222 648C211 659 192 663 181 671C170 679 164 690 155 698C147 706 133 715 129 719"/>
+                            <path class="root" pathLength="1" stroke-width="4.5" style="--d:0.34s" d="M256 608C253 617 242 646 236 660C230 674 225 682 223 693C220 703 225 714 221 723C218 732 205 742 202 745"/>
+                            <path class="root" pathLength="1" stroke-width="5" style="--d:0.10s" d="M260 608C259 618 253 652 254 668C254 684 262 692 266 703C269 713 275 721 274 730C274 739 265 750 263 754"/>
+                            <path class="root" pathLength="1" stroke-width="4.5" style="--d:0.22s" d="M265 608C267 618 271 651 278 665C285 679 300 684 306 692C313 700 315 706 318 714C322 721 326 734 327 739"/>
+                            <path class="root" pathLength="1" stroke-width="3.5" style="--d:0.34s" d="M269 608C275 616 295 643 308 653C320 664 333 664 342 670C352 675 354 679 365 686C375 693 398 706 405 710"/>
+                            <path class="root" pathLength="1" stroke-width="2.5" style="--d:0.10s" d="M273 608C283 612 315 628 331 633C347 639 356 637 370 640C384 644 396 648 415 653C435 658 474 667 486 669"/>
+                            <path class="vine" pathLength="1" d="M260 628C244 629 195 636 165 636C135 636 102 637 82 626C62 615 48 593 42 572C36 551 47 522 45 500C43 478 31 459 31 438C31 417 45 397 45 376C45 355 31 329 31 314C31 299 43 298 44 284C45 270 35 246 39 229C43 212 61 199 69 183C78 166 79 144 91 131C102 118 124 115 139 105C154 95 175 76 182 70"/>
+                            <g transform="translate(154 635) rotate(-129) scale(0.97 0.97)"><g class="leaf t" style="--d:0.58s;--s:4.9s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(104 629) rotate(-213) scale(1.08 -1.08)"><g class="leaf g" style="--d:0.69s;--s:4.3s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(65 603) rotate(-87) scale(1.07 1.07)"><g class="leaf t" style="--d:0.79s;--s:3.7s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(42 561) rotate(-134) scale(0.94 -0.94)"><g class="leaf c" style="--d:0.90s;--s:3.8s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(45 511) rotate(-41) scale(1.17 1.17)"><g class="leaf t" style="--d:1.01s;--s:3.8s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(36 461) rotate(-145) scale(1.11 -1.11)"><g class="leaf g" style="--d:1.11s;--s:5.5s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(37 412) rotate(-28) scale(1.04 1.04)"><g class="leaf t" style="--d:1.22s;--s:5.6s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(42 363) rotate(-142) scale(1.18 -1.18)"><g class="leaf g" style="--d:1.33s;--s:4.2s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(31 314) rotate(-62) scale(0.96 0.96)"><g class="leaf t" style="--d:1.44s;--s:4.2s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(42 267) rotate(-150) scale(0.97 -0.97)"><g class="leaf c" style="--d:1.54s;--s:4.8s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(46 219) rotate(-6) scale(1.03 1.03)"><g class="leaf t" style="--d:1.65s;--s:4.7s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(72 176) rotate(-107) scale(0.94 -0.94)"><g class="leaf g" style="--d:1.76s;--s:4.0s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(92 130) rotate(23) scale(1.05 1.05)"><g class="leaf t" style="--d:1.87s;--s:4.2s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(137 106) rotate(-78) scale(0.84 -0.84)"><g class="leaf g" style="--d:1.98s;--s:4.2s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(176 75) rotate(14) scale(0.90 0.90)"><g class="leaf t" style="--d:2.08s;--s:4.1s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <path class="vine" pathLength="1" d="M260 628C276 629 325 636 355 636C385 636 418 637 438 626C458 615 472 593 478 572C484 551 473 522 475 500C477 478 489 459 489 438C489 417 475 397 475 376C475 355 489 329 489 314C489 299 477 298 476 284C475 270 485 246 481 229C477 212 459 199 451 183C442 166 441 144 429 131C418 118 396 115 381 105C366 95 345 76 338 70"/>
+                            <g transform="translate(366 635) rotate(-56) scale(1.08 -1.08)"><g class="leaf t" style="--d:0.58s;--s:5.4s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(416 629) rotate(46) scale(1.01 1.01)"><g class="leaf c" style="--d:0.69s;--s:5.6s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(455 603) rotate(-94) scale(1.05 -1.05)"><g class="leaf t" style="--d:0.79s;--s:5.1s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(478 561) rotate(-51) scale(1.07 1.07)"><g class="leaf g" style="--d:0.90s;--s:3.7s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(475 511) rotate(-144) scale(1.15 -1.15)"><g class="leaf t" style="--d:1.01s;--s:4.7s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(484 461) rotate(-22) scale(1.01 1.01)"><g class="leaf g" style="--d:1.11s;--s:5.0s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(483 412) rotate(-153) scale(1.09 -1.09)"><g class="leaf t" style="--d:1.22s;--s:4.5s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(478 363) rotate(-22) scale(1.20 1.20)"><g class="leaf c" style="--d:1.33s;--s:4.5s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(489 314) rotate(-129) scale(0.94 -0.94)"><g class="leaf t" style="--d:1.44s;--s:5.0s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(478 267) rotate(-34) scale(1.22 1.22)"><g class="leaf g" style="--d:1.54s;--s:5.2s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(474 219) rotate(-167) scale(1.04 -1.04)"><g class="leaf t" style="--d:1.65s;--s:4.9s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(448 176) rotate(-74) scale(1.06 1.06)"><g class="leaf g" style="--d:1.76s;--s:3.9s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(428 130) rotate(-192) scale(0.94 -0.94)"><g class="leaf t" style="--d:1.87s;--s:5.1s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(383 106) rotate(-111) scale(0.80 0.80)"><g class="leaf c" style="--d:1.98s;--s:4.4s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                            <g transform="translate(344 75) rotate(-196) scale(0.76 -0.76)"><g class="leaf t" style="--d:2.08s;--s:4.5s"><path d="M0 0C5-13 21-17 36-7 27 9 10 12 0 0Z"/><path class="vn" d="M3-1C12-5 22-7 31-6"/></g></g>
+                        </svg>
+                        <div class="wd-person">
                             <img src="director-portrait.webp" width="528" height="1038" alt="Director of Roots Nursery">
                         </div>
                     </div>
@@ -790,9 +838,9 @@
         </div>
     </footer>
 
-    <script src="script.js?v=e084d428" defer></script>
+    <script src="script.js?v=cefc3ca9" defer></script>
     <script src="nav.js?v=4b8a2a22" defer></script>
-    <script src="roots-ahmed.js?v=d1575e52" defer></script>
+    <script src="roots-ahmed.js?v=61a010e3" defer></script>
 </body>
 
 </html>

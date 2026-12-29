@@ -75,14 +75,10 @@
 
     /* أحمد بيطلع فوق الدايرة وهي مفتوحة، وآخر الصفحة مايستخباش وراها */
     roots-avatar:not([stage]) { transition: bottom .3s ease; }
-    #heroOverlay { transition: translate .3s ease; }
     footer { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 640px) and (min-height: 481px) {
     .dial-open roots-avatar:not([stage]) { bottom: calc(var(--dial-h) + 14px + env(safe-area-inset-bottom, 0px)); }
-}
-@media (max-width: 1120px) and (min-height: 481px) {
-    .dial-open #heroOverlay { translate: 0 -84px; }
 }
 @media (max-width: 1120px) and (max-height: 480px) {
     .dial:not(.is-open) { --c: calc(14px + env(safe-area-inset-bottom, 0px)); }

@@ -219,65 +219,103 @@ button:focus-visible {
     position: absolute;
     inset: 0;
     z-index: 2;
-    background: linear-gradient(0deg, #04101f 0%, #04101f33 38%, #04101f4d 100%);
+    background: linear-gradient(0deg, rgba(4, 14, 32, .96) 0%, rgba(4, 14, 32, .78) 30%, rgba(4, 14, 32, .28) 62%, rgba(4, 14, 32, .12) 100%);
     pointer-events: none;
 }
 
-.hero-overlay {
+/* نص الهيرو تحت على جنب، عشان مايجيش على وشوش الأطفال */
+.hero {
     position: absolute;
     inset: 0;
     z-index: 4;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: clamp(16px, 4vw, 48px);
+    align-items: flex-end;
     pointer-events: none;
+    will-change: transform, opacity;
 }
 
-.hero-overlay-text {
-    position: absolute;
-    inset: 0;
-    display: flex;
+.hero-in { padding-bottom: clamp(36px, 8vh, 84px); }
+.hero a { pointer-events: auto; }
+
+.hero-name {
+    margin: 0 0 6px;
+    color: #f0c674;
+    font-size: clamp(1.05rem, .6vw + .9rem, 1.35rem);
+    font-weight: 700;
+}
+
+.hero-title {
+    margin: 0;
+    color: #fff;
+    font-family: 'Reem Kufi', Fraunces, Georgia, serif;
+    font-size: clamp(2.1rem, min(5vw + .7rem, 11.5vh), 5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+html[lang="en"] .hero-title { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, min(4.2vw + .7rem, 10.5vh), 4.4rem); line-height: 1.12; }
+.hero-line { display: block; overflow: hidden; padding-block: .06em .12em; }
+.hero-line > span { display: block; }
+
+.hero-sub {
+    margin: 10px 0 0;
+    color: #e6e9f1;
+    font-size: clamp(1.05rem, .7vw + .9rem, 1.4rem);
+}
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(18px, 3vh, 30px); }
+
+.hero-btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 1.1s ease, transform 1.1s ease;
-}
-
-.hero-overlay-text.on {
-    position: relative;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.hero-overlay-text strong {
-    display: block;
-    color: #fdfbf5;
-    font-family: 'Reem Kufi', Fraunces, Georgia, serif;
-    text-transform: uppercase;
-    letter-spacing: .01em;
+    min-height: 50px;
+    padding: 0 28px;
+    border-radius: 14px;
+    background: #dfae5a;
+    color: #1f1606;
     font-weight: 700;
-    font-size: clamp(2.1rem, 6vw + 0.6rem, 5.4rem);
-    line-height: 1.08;
-    text-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
 }
 
-.hero-overlay-text span {
-    display: block;
-    margin-top: clamp(10px, 1.6vw, 18px);
-    color: var(--gold);
-    font-weight: 700;
-    font-size: clamp(0.95rem, 1vw + 0.7rem, 1.3rem);
-    letter-spacing: .14em;
-    text-transform: uppercase;
+.hero-btn:hover { background: #ecc078; transform: translateY(-2px); }
+.hero-btn.glass { background: rgba(255, 255, 255, .16); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hero-btn.glass:hover { background: rgba(255, 255, 255, .26); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-line > span { animation: hero-up 1s cubic-bezier(.2, .75, .15, 1) .15s both; }
+    .hero-line + .hero-line > span { animation-delay: .32s; }
+    .hero-name { animation: hero-in .8s ease .05s both; }
+    .hero-sub { animation: hero-in .9s ease .75s both; }
+    .hero-cta { animation: hero-in .9s ease .95s both; }
+    @keyframes hero-up { from { transform: translateY(115%); } }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } }
+}
+
+/* فوق نص الدايرة على الموبايل */
+@media (max-width: 1120px) and (min-height: 560px) {
+    .hero-in { padding-bottom: calc(var(--dial-h, 239px) + 30px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (max-width: 640px) {
+    .hero-cta { gap: 10px; max-width: calc(100% - 100px); }
+    .hero-btn { padding: 0 20px; font-size: 1rem; }
+    .video-stage-sticky::after { background: linear-gradient(0deg, rgba(4, 14, 32, .97) 0%, rgba(4, 14, 32, .82) 48%, rgba(4, 14, 32, .3) 78%, rgba(4, 14, 32, .12) 100%); }
+}
+
+@media (max-height: 480px) {
+    .hero-in { padding-bottom: 20px; }
+    .hero-name, .hero-sub { display: none; }
+    .hero-btn { min-height: 44px; }
 }
 
 /* شريط التواصل الاجتماعي الرأسي */
 .social-rail {
     position: absolute;
-    inset-inline-start: clamp(10px, 2vw, 28px);
+    inset-inline-end: clamp(10px, 2vw, 28px);
     top: 0;
     bottom: 0;
     z-index: 5;
@@ -384,34 +422,59 @@ button:focus-visible {
     position: relative;
     justify-self: center;
     align-self: center;
-    width: min(100%, 400px);
+    width: min(100%, 500px);
+    aspect-ratio: 520 / 770;
+    --px: 0;
+    --py: 0;
 }
 
-.wd-photo::before {
-    content: "";
-    position: absolute;
-    inset: -14px 14px 14px -14px;
-    border: 2px solid rgba(223, 174, 90, .55);
-    border-radius: 50% 50% 24px 24px / 37% 37% 24px 24px;
-}
-
+/* القوس وضوء هادي بيلف جواه */
 .wd-arch {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    aspect-ratio: 4 / 5.4;
-    border-radius: 50% 50% 24px 24px / 37% 37% 24px 24px;
-    background: linear-gradient(180deg, #f8ecd0 0%, #ecc887 58%, #d69f48 100%);
+    position: absolute;
+    left: 11.54%;
+    top: 10.9%;
+    width: 76.92%;
+    height: 68.6%;
+    border-radius: 50% 50% 18px 18px / 37.9% 37.9% 18px 18px;
+    background: linear-gradient(180deg, #fbf1da 0%, #efd097 55%, #d9a550 100%);
     overflow: hidden;
 }
 
-.wd-arch img {
-    display: block;
-    width: auto;
-    height: 91%;
-    max-width: none;
+.wd-rays {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    width: 190%;
+    aspect-ratio: 1;
+    margin: -95% 0 0 -95%;
+    background: repeating-conic-gradient(rgba(255, 255, 255, .3) 0 9deg, transparent 9deg 22.5deg);
+    -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%);
+    mask-image: radial-gradient(circle, #000 12%, transparent 62%);
 }
+
+.wd-tree { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; transform: translate(calc(var(--px) * -7px), calc(var(--py) * -5px)); }
+.wd-tree .vine { stroke: #dfae5a; stroke-width: 3.5; stroke-linecap: round; }
+.wd-tree .root { stroke: #dfae5a; stroke-linecap: round; opacity: .85; }
+.wd-tree .leaf { transform-origin: 0 0; }
+.wd-tree .leaf.t { fill: #3f9b86; }
+.wd-tree .leaf.g { fill: #e8b963; }
+.wd-tree .leaf.c { fill: #c8473f; }
+.wd-tree .vn { stroke: rgba(8, 24, 54, .4); stroke-width: 1.4; stroke-linecap: round; }
+
+.wd-person {
+    position: absolute;
+    left: 11.54%;
+    top: 10.9%;
+    width: 76.92%;
+    height: 68.6%;
+    border-radius: 50% 50% 18px 18px / 37.9% 37.9% 18px 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.wd-person img { display: block; width: auto; height: 94%; max-width: none; margin-bottom: -2.5%; transform: translate3d(calc(var(--px) * 9px), calc(var(--py) * 7px), 0); }
 
 .wd-text { grid-area: text; max-width: 62ch; }
 
@@ -437,17 +500,48 @@ button:focus-visible {
 }
 
 .wd-sign strong { display: block; color: #dfae5a; font-size: 1.12rem; }
-.wd-sign span { display: block; color: #c0c6d4; font-size: .95rem; }
+.wd-sign > span { display: block; color: #c0c6d4; font-size: .95rem; }
 
-/* ظهور هادي مرة واحدة لما السكشن يدخل الشاشة */
-.wd.rise .wd-photo, .wd.rise .wd-title, .wd.rise .wd-text { opacity: 0; transform: translateY(26px); }
-.wd.rise.in .wd-photo, .wd.rise.in .wd-title, .wd.rise.in .wd-text {
-    opacity: 1;
-    transform: none;
-    transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+/* الحركة: الجذور تترسم، الفروع تطلع حوالين القوس، الورق يفتح، المديرة تظهر، والكلام كلمة كلمة */
+.wd .w { display: inline-block; }
+.wd.rise .wd-arch { clip-path: inset(100% 0 0 0); }
+.wd.rise .wd-person img { opacity: 0; translate: 0 70px; }
+.wd.rise :is(.vine, .root) { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; }
+.wd.rise .leaf { transform: scale(0) rotate(-50deg); }
+.wd.rise .w { opacity: 0; transform: translateY(.7em); }
+.wd.rise .wd-sign { border-color: transparent; }
+.wd-sign { position: relative; }
+.wd.rise .wd-sign::before { content: ""; position: absolute; inset-inline: 0; top: -1px; height: 1px; background: rgba(223, 174, 90, .6); transform: scaleX(0); transform-origin: right; }
+html[dir="ltr"] .wd.rise .wd-sign::before { transform-origin: left; }
+
+.wd.in .wd-arch { clip-path: inset(0 0 0 0); transition: clip-path 1.3s cubic-bezier(.3, .8, .2, 1) .15s; }
+.wd.in .wd-person img { opacity: 1; translate: 0 0; transition: opacity 1s ease .75s, translate 1.4s cubic-bezier(.2, .8, .2, 1) .75s; }
+.wd.in .root { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(.4, .1, .3, 1) var(--d); }
+.wd.in .vine { stroke-dashoffset: 0; transition: stroke-dashoffset 2.3s cubic-bezier(.4, .2, .3, 1) .35s; }
+.wd.in .leaf { transform: none; transition: transform .9s cubic-bezier(.3, 1.5, .5, 1) var(--d); }
+.wd.in .w { opacity: 1; transform: none; transition: opacity .6s ease, transform .75s cubic-bezier(.2, .75, .2, 1); transition-delay: calc(.35s + var(--i) * 34ms); }
+.wd.in .wd-sign::before { transform: scaleX(1); transition: transform 1.2s cubic-bezier(.3, .8, .2, 1) 1.9s; }
+
+/* بعد ما تكتمل: الورق بيتهز مع الهوا والضوء بيلف، وبيقفوا لما السكشن يخرج من الشاشة */
+.wd.grown .leaf { animation: leaf-sway var(--s) ease-in-out infinite alternate; transition: none; }
+.wd.rise .wd-rays { animation: rays 70s linear infinite; }
+.wd.rise:not(.live) :is(.leaf, .wd-rays, .wd-fall i) { animation-play-state: paused; }
+@keyframes leaf-sway { from { transform: rotate(0); } 25% { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes rays { to { transform: rotate(360deg); } }
+
+/* ورق بيقع بهدوء */
+.wd-fall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.wd-fall i { position: absolute; top: -40px; left: var(--x); width: 26px; height: 20px; opacity: 0; animation: leaf-fall var(--t) linear var(--w) infinite; }
+.wd-fall svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes leaf-fall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+    8% { opacity: .75; }
+    30% { transform: translate3d(46px, 260px, 0) rotate(110deg); }
+    60% { transform: translate3d(-24px, 540px, 0) rotate(190deg); }
+    88% { opacity: .6; }
+    100% { opacity: 0; transform: translate3d(38px, 900px, 0) rotate(330deg); }
 }
-.wd.rise.in .wd-title { transition-delay: .12s; }
-.wd.rise.in .wd-text { transition-delay: .22s; }
+.wd-grid { position: relative; z-index: 1; }
 
 @media (max-width: 820px) {
     .wd-grid {
@@ -456,8 +550,8 @@ button:focus-visible {
         grid-template-areas: "title" "photo" "text";
     }
 
-    .wd-title { margin-bottom: 34px; text-align: center; }
-    .wd-photo { width: min(76%, 320px); margin-bottom: 34px; }
+    .wd-title { margin-bottom: 0; text-align: center; }
+    .wd-photo { width: min(96%, 390px); margin-block: -8px 18px; }
     .wd-text { max-width: 560px; margin-inline: auto; }
 }
 
