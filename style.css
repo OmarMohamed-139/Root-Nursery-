@@ -192,26 +192,26 @@ button:focus-visible {
 
 /* قسم الفيديو الرئيسي */
 .video-stage-section {
+    --stage: calc(100vh - var(--header-h));
     position: relative;
-    height: min(165vh, 165dvh);
-    min-height: 680px;
+    height: calc(var(--stage) + 70vh);
     background: var(--navy);
     padding: 0;
-    z-index: 12;
+    z-index: 9;
 }
 
 .video-stage-sticky {
     position: sticky;
     top: var(--header-h);
-    height: calc(min(100vh, 100dvh) - var(--header-h));
-    min-height: 420px;
-    max-height: none;
+    height: var(--stage);
     width: 100%;
     overflow: hidden;
-    border-radius: 0;
-    border: 0;
     background: var(--navy);
-    box-shadow: none;
+}
+
+/* مقاس ثابت على الموبايل حتى لو شريط العنوان ظهر أو اختفى، عشان الستارة ماتنطش */
+@supports (height: 1lvh) {
+    .video-stage-section { --stage: calc(100lvh - var(--header-h)); height: calc(var(--stage) + 70lvh); }
 }
 
 .video-stage-sticky::after {
@@ -219,103 +219,65 @@ button:focus-visible {
     position: absolute;
     inset: 0;
     z-index: 2;
-    background: linear-gradient(0deg, rgba(4, 14, 32, .96) 0%, rgba(4, 14, 32, .78) 30%, rgba(4, 14, 32, .28) 62%, rgba(4, 14, 32, .12) 100%);
+    background: linear-gradient(0deg, #04101f 0%, #04101f33 38%, #04101f4d 100%);
     pointer-events: none;
 }
 
-/* نص الهيرو تحت على جنب، عشان مايجيش على وشوش الأطفال */
-.hero {
+.hero-overlay {
     position: absolute;
     inset: 0;
     z-index: 4;
     display: flex;
-    align-items: flex-end;
-    pointer-events: none;
-    will-change: transform, opacity;
-}
-
-.hero-in { padding-bottom: clamp(36px, 8vh, 84px); }
-.hero a { pointer-events: auto; }
-
-.hero-name {
-    margin: 0 0 6px;
-    color: #f0c674;
-    font-size: clamp(1.05rem, .6vw + .9rem, 1.35rem);
-    font-weight: 700;
-}
-
-.hero-title {
-    margin: 0;
-    color: #fff;
-    font-family: 'Reem Kufi', Fraunces, Georgia, serif;
-    font-size: clamp(2.1rem, min(5vw + .7rem, 11.5vh), 5rem);
-    font-weight: 600;
-    line-height: 1.2;
-    text-wrap: balance;
-}
-
-html[lang="en"] .hero-title { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, min(4.2vw + .7rem, 10.5vh), 4.4rem); line-height: 1.12; }
-.hero-line { display: block; overflow: hidden; padding-block: .06em .12em; }
-.hero-line > span { display: block; }
-
-.hero-sub {
-    margin: 10px 0 0;
-    color: #e6e9f1;
-    font-size: clamp(1.05rem, .7vw + .9rem, 1.4rem);
-}
-
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(18px, 3vh, 30px); }
-
-.hero-btn {
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
-    padding: 0 28px;
-    border-radius: 14px;
-    background: #dfae5a;
-    color: #1f1606;
+    text-align: center;
+    padding: clamp(16px, 4vw, 48px);
+    pointer-events: none;
+}
+
+.hero-overlay-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
+}
+
+.hero-overlay-text.on {
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-overlay-text strong {
+    display: block;
+    color: #fdfbf5;
+    font-family: 'Reem Kufi', Fraunces, Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: .01em;
     font-weight: 700;
-    font-size: 1.05rem;
-    text-decoration: none;
-    transition: background .2s ease, transform .2s ease;
+    font-size: clamp(2.1rem, 6vw + 0.6rem, 5.4rem);
+    line-height: 1.08;
+    text-shadow: 0 10px 40px rgba(0, 0, 0, .45);
 }
 
-.hero-btn:hover { background: #ecc078; transform: translateY(-2px); }
-.hero-btn.glass { background: rgba(255, 255, 255, .16); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.hero-btn.glass:hover { background: rgba(255, 255, 255, .26); }
-
-@media (prefers-reduced-motion: no-preference) {
-    .hero-line > span { animation: hero-up 1s cubic-bezier(.2, .75, .15, 1) .15s both; }
-    .hero-line + .hero-line > span { animation-delay: .32s; }
-    .hero-name { animation: hero-in .8s ease .05s both; }
-    .hero-sub { animation: hero-in .9s ease .75s both; }
-    .hero-cta { animation: hero-in .9s ease .95s both; }
-    @keyframes hero-up { from { transform: translateY(115%); } }
-    @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } }
-}
-
-/* فوق نص الدايرة على الموبايل */
-@media (max-width: 1120px) and (min-height: 560px) {
-    .hero-in { padding-bottom: calc(var(--dial-h, 239px) + 30px + env(safe-area-inset-bottom, 0px)); }
-}
-
-@media (max-width: 640px) {
-    .hero-cta { gap: 10px; max-width: calc(100% - 100px); }
-    .hero-btn { padding: 0 20px; font-size: 1rem; }
-    .video-stage-sticky::after { background: linear-gradient(0deg, rgba(4, 14, 32, .97) 0%, rgba(4, 14, 32, .82) 48%, rgba(4, 14, 32, .3) 78%, rgba(4, 14, 32, .12) 100%); }
-}
-
-@media (max-height: 480px) {
-    .hero-in { padding-bottom: 20px; }
-    .hero-name, .hero-sub { display: none; }
-    .hero-btn { min-height: 44px; }
+.hero-overlay-text span {
+    display: block;
+    margin-top: clamp(10px, 1.6vw, 18px);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: clamp(0.95rem, 1vw + 0.7rem, 1.3rem);
+    letter-spacing: .14em;
+    text-transform: uppercase;
 }
 
 /* شريط التواصل الاجتماعي الرأسي */
 .social-rail {
     position: absolute;
-    inset-inline-end: clamp(10px, 2vw, 28px);
+    inset-inline-start: clamp(10px, 2vw, 28px);
     top: 0;
     bottom: 0;
     z-index: 5;
@@ -381,21 +343,19 @@ html[lang="en"] .hero-title { font-family: Fraunces, Georgia, serif; font-size: 
     pointer-events: none;
 }
 
-.vc-bar {
-    flex: 1;
-    width: 100%;
-    background: var(--navy);
-    transform: scaleY(0);
-    transform-origin: center top;
-    will-change: transform;
-}
+/* الستارة: شرايح بتقفل من تحت لفوق، وكل شريحة طالعة بحافة دهبي رفيعة */
+.vc-bar { position: relative; flex: 1; overflow: hidden; margin-bottom: -1px; }
+.vc-bar i { position: absolute; inset: 0; background: var(--navy); border-top: 2px solid #dfae5a; transform: translate3d(0, 102%, 0); will-change: transform; }
 
 /* سيكشن كلمة المديرة: الصورة جوّه قوس دهبي والكلمة جنبها */
 .wd {
+    --lap: 58vh;
     position: relative;
     z-index: 10;
+    margin-top: calc(var(--lap) * -1);
     padding-block: clamp(56px, 8vw, 104px);
-    background: var(--navy);
+    /* السكشن بيطلع مع قفلة الستارة، فمابيبقاش فيه شاشة فاضية بينهم */
+    background: linear-gradient(var(--navy), var(--navy)) 0 calc(var(--lap) - 3px) / 100% 100% no-repeat;
     color: #f6f1e4;
     overflow: hidden;
 }
@@ -474,7 +434,7 @@ html[lang="en"] .hero-title { font-family: Fraunces, Georgia, serif; font-size: 
     overflow: hidden;
 }
 
-.wd-person img { display: block; width: auto; height: 94%; max-width: none; margin-bottom: -2.5%; transform: translate3d(calc(var(--px) * 9px), calc(var(--py) * 7px), 0); }
+.wd-person img { display: block; flex: none; width: auto; height: 91%; max-width: none; margin-bottom: -2%; transform: translate3d(calc(var(--px) * 9px), calc(var(--py) * 7px), 0); }
 
 .wd-text { grid-area: text; max-width: 62ch; }
 
@@ -501,6 +461,11 @@ html[lang="en"] .hero-title { font-family: Fraunces, Georgia, serif; font-size: 
 
 .wd-sign strong { display: block; color: #dfae5a; font-size: 1.12rem; }
 .wd-sign > span { display: block; color: #c0c6d4; font-size: .95rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .video-stage-section { height: var(--stage); }
+    .wd { --lap: 0px; }
+}
 
 /* الحركة: الجذور تترسم، الفروع تطلع حوالين القوس، الورق يفتح، المديرة تظهر، والكلام كلمة كلمة */
 .wd .w { display: inline-block; }
@@ -1256,14 +1221,7 @@ footer .cp-social svg {
         --header-h: 62px;
     }
 
-    .video-stage-section {
-        min-height: 520px;
-        height: 155vh;
-    }
 
-    .video-stage-sticky {
-        min-height: 240px;
-    }
 
     .hstage {
         height: 62vh;
@@ -1271,16 +1229,7 @@ footer .cp-social svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .video-stage-section {
-        height: auto;
-        min-height: 0;
-    }
 
-    .video-stage-sticky {
-        position: relative;
-        top: 0;
-        height: min(65vh, 560px);
-    }
 
     .vc-bar {
         display: none;
@@ -1307,14 +1256,7 @@ footer .cp-social svg {
         --header-h: 64px;
     }
 
-    .video-stage-section {
-        min-height: 620px;
-        height: min(160vh, 160dvh);
-    }
 
-    .video-stage-sticky {
-        min-height: 260px;
-    }
 
     .split {
         grid-template-columns: 1fr;

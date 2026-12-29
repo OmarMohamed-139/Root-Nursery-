@@ -7,10 +7,21 @@
 
     const topVideo = document.getElementById('topStageVideo');
     const videoStageSection = document.getElementById('videoStageSection');
-    const coverBars = Array.from(document.querySelectorAll('#videoCoverBars .vc-bar'));
+    const coverBars = Array.from(document.querySelectorAll('#videoCoverBars .vc-bar i'));
     const heroOverlay = document.getElementById('heroOverlay');
     const welcomeDirSection = document.getElementById('welcomeDirectorSection');
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* تبديل نص الهيرو الكبير فوق الفيديو */
+    const heroSlides = Array.from(document.querySelectorAll('#heroOverlay .hero-overlay-text'));
+    if (heroSlides.length > 1 && !reducedMotion) {
+        let heroIdx = 0;
+        setInterval(function () {
+            heroSlides[heroIdx].classList.remove('on');
+            heroIdx = (heroIdx + 1) % heroSlides.length;
+            heroSlides[heroIdx].classList.add('on');
+        }, 4200);
+    }
 
     function clamp(v, min, max) {
         return Math.min(max, Math.max(min, v));
@@ -35,35 +46,63 @@
         }
     }
 
-    function updateVideoCoverBars() {
-        if (!videoStageSection || !coverBars.length) return;
+    /* الستارة: بتمشي ورا السكرول بنعومة، والكلام بيطلع قبل ما توصله */
+    const stage = videoStageSection ? videoStageSection.querySelector('.video-stage-sticky') : null;
+    const socialRail = stage ? stage.querySelector('.social-rail') : null;
+    let curtain = 0;
+    let curtainFrame = 0;
+    let curtainTime = 0;
 
-        if (reducedMotion) {
-            coverBars.forEach(function (bar) {
-                bar.style.transform = 'scaleY(0)';
-            });
-            return;
-        }
-
+    function curtainTarget() {
         const rect = videoStageSection.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const totalScrollable = Math.max(1, rect.height - vh);
-        const progress = clamp(-rect.top / totalScrollable, 0, 1);
+        const travel = Math.max(1, rect.height - stage.offsetHeight);
+        const pin = parseFloat(getComputedStyle(stage).top) || 0;
+        return clamp((pin - rect.top) / (travel * 0.72), 0, 1);
+    }
 
-        if (heroOverlay) {
-            const out = smoothstep(0.05, 0.6, progress);
-            heroOverlay.style.opacity = (1 - out).toFixed(3);
-            heroOverlay.style.transform = 'translate3d(0, ' + (-out * 70).toFixed(1) + 'px, 0)';
-            heroOverlay.style.visibility = out > 0.98 ? 'hidden' : '';
-        }
-
-        const count = coverBars.length;
+    function paintCurtain(p) {
+        const last = Math.max(1, coverBars.length - 1);
         coverBars.forEach(function (bar, idx) {
-            const stagger = (idx / Math.max(1, count - 1)) * 0.25;
-            const localP = clamp((progress - stagger) / (1 - 0.25), 0, 1);
-            const eased = smoothstep(0, 1, localP);
-            bar.style.transform = 'scaleY(' + eased.toFixed(4) + ')';
+            const wait = ((last - idx) / last) * 0.52;
+            const t = smoothstep(0, 1, (p - wait) / 0.48);
+            bar.style.transform = 'translate3d(0,' + ((1 - t) * 102).toFixed(2) + '%,0)';
+            bar.style.borderTopColor = t > 0.995 ? '#0a1f44' : '';
         });
+        if (heroOverlay) {
+            const out = smoothstep(0.08, 0.5, p);
+            heroOverlay.style.opacity = (1 - out).toFixed(3);
+            heroOverlay.style.transform = 'translate3d(0,' + (-out * 60).toFixed(1) + 'px,0)';
+        }
+        if (socialRail) {
+            socialRail.style.opacity = (1 - smoothstep(0.1, 0.55, p)).toFixed(3);
+            socialRail.style.visibility = p > 0.6 ? 'hidden' : '';
+        }
+        if (topVideo) {
+            topVideo.style.transform = 'scale(' + (1 + p * 0.06).toFixed(4) + ')';
+            if (p >= 1 && !topVideo.paused) topVideo.pause();
+            else if (p < 1 && topVideo.paused) playTopVideo();
+        }
+    }
+
+    function curtainStep(now) {
+        const dt = Math.min(0.05, (now - curtainTime) / 1000 || 0.016);
+        curtainTime = now;
+        const target = curtainTarget();
+        curtain += (target - curtain) * (1 - Math.exp(-dt * 10));
+        if (Math.abs(target - curtain) < 0.0008) curtain = target;
+        paintCurtain(curtain);
+        curtainFrame = curtain === target ? 0 : requestAnimationFrame(curtainStep);
+    }
+
+    function updateVideoCoverBars(jump) {
+        if (!stage || !coverBars.length || reducedMotion || !videoStageSection.offsetHeight) return;
+        if (jump === true) {
+            curtain = curtainTarget();
+            paintCurtain(curtain);
+        } else if (!curtainFrame) {
+            curtainTime = performance.now();
+            curtainFrame = requestAnimationFrame(curtainStep);
+        }
     }
 
     /* سكشن المديرة: الجذور والفروع بترسم نفسها، والكلام بيظهر كلمة كلمة */
@@ -146,7 +185,7 @@
         if (hash === 'home') {
             playTopVideo();
         }
-        updateVideoCoverBars();
+        updateVideoCoverBars(true);
         syncHighlightsImmediate();
     }
 

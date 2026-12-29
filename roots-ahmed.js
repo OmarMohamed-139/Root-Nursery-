@@ -360,10 +360,10 @@ svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 .say{width:100%;padding:0 24px;text-align:center;min-height:116px;display:flex;flex-direction:column;justify-content:center}
 .q{font-size:14px;color:#c3d0e8;margin:0}.a{font-weight:500;font-size:clamp(16px,2.4vw,19px);line-height:1.7;margin:0;text-wrap:balance}.a a{display:inline-block;margin-inline-start:8px;color:var(--gold);text-underline-offset:6px}
 .act{padding:20px 20px 18px}
-.talk{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;min-height:70px;padding:0 36px;border-radius:40px;background:linear-gradient(120deg,#f8dfa6,#e9bd6c 50%,#d39f45);color:#1b1406;font-weight:700;font-size:21px;box-shadow:0 12px 44px #dfae5a59;transition:transform .2s}
-.talk:hover{transform:translateY(-2px)}.talk:active{transform:scale(.97)}.talk svg{width:28px;height:28px}.talk .ic:empty{display:none}
-.talk::before,.talk::after{content:"";position:absolute;inset:-11px;border-radius:54px;border:2px solid #dfae5a80;pointer-events:none}.talk::after{opacity:0}
-:is([data-s=listen],[data-s=call]) .talk{background:linear-gradient(120deg,#ff9f86,#dd4a34);color:#fff;font-size:18px;box-shadow:0 12px 44px #dd4a3490}:is([data-s=listen],[data-s=call]) .talk::before{border-color:#ffb3a3}:is([data-s=listen],[data-s=call]) .talk::after{border-color:#ffb3a3;animation:ring 1.5s ease-out infinite}
+.talk{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:32px;background:linear-gradient(120deg,#f8dfa6,#e9bd6c 50%,#d39f45);color:#1b1406;font-weight:700;font-size:17px;box-shadow:0 12px 44px #dfae5a59;transition:transform .2s}
+.talk:hover{transform:translateY(-2px)}.talk:active{transform:scale(.97)}.talk svg{width:22px;height:22px}.talk .ic:empty{display:none}
+.talk::before,.talk::after{content:"";position:absolute;inset:-8px;border-radius:42px;border:2px solid #dfae5a80;pointer-events:none}.talk::after{opacity:0}
+:is([data-s=listen],[data-s=call]) .talk{background:linear-gradient(120deg,#ff9f86,#dd4a34);color:#fff;font-size:16px;box-shadow:0 12px 44px #dd4a3490}:is([data-s=listen],[data-s=call]) .talk::before{border-color:#ffb3a3}:is([data-s=listen],[data-s=call]) .talk::after{border-color:#ffb3a3;animation:ring 1.5s ease-out infinite}
 [data-s=talk] .talk,[data-s=think] .talk,[data-s=dial] .talk{background:#fffaf0;color:#0a1f44;box-shadow:0 12px 40px #0006}
 .low{width:100%;padding:0 16px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;min-height:66px}
 .rnd{width:50px;height:50px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none}
@@ -373,7 +373,7 @@ form{display:flex;gap:8px;flex:1}input{flex:1;height:50px;border-radius:26px;bor
 :host(:not([stage])){position:fixed;z-index:9999;bottom:max(18px,env(safe-area-inset-bottom));inset-inline-end:18px}
 :host(:not([stage])) .box{width:min(400px,calc(100vw - 24px));height:min(680px,calc(100dvh - 36px));border-radius:32px;box-shadow:0 24px 70px #050f26aa}
 .fab{display:block;width:86px;height:86px;padding:0;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2b62b8,#0a1f44);border:3px solid var(--gold);box-shadow:0 10px 30px #050f2688;overflow:hidden;transition:transform .2s}.fab:hover{transform:scale(1.06)}.fab .bot{display:block;width:100%;height:100%;object-fit:cover}.rig svg,.rig canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:none}
-@media(max-height:600px){.say{min-height:84px}.talk{min-height:58px}.act{padding:14px 20px 14px}.low{min-height:58px;padding-bottom:8px}}
+@media(max-height:600px){.say{min-height:84px}.talk{min-height:50px}.act{padding:14px 20px 14px}.low{min-height:58px;padding-bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 
@@ -401,7 +401,7 @@ class RootsAvatar extends HTMLElement {
     if (!st) { this.$('.fab').onclick = () => this.toggle(true); this.$('.cls').onclick = () => this.toggle(false); r.addEventListener('keydown', e => { if (e.key === 'Escape') this.$('.chips').hidden ? this.toggle(false) : this.menu(false); }); this.$('.a').addEventListener('click', e => { if (e.target.closest('a')) this.toggle(false); }); }
     this.$('.view').onclick = () => { if (this.s === 'idle') this.mood('happy', 1800); };
     addEventListener('pointermove', e => { if (!this.g) return; const b = this.$('.view').getBoundingClientRect(); if (!b.width) return; const c = v => Math.max(-1, Math.min(1, v)); this.g.look = { x: c((e.clientX - b.left - b.width / 2) / 380), y: c((b.top + b.height * .35 - e.clientY) / 380) }; }, { passive: true });
-    new MutationObserver(() => { this.own = null; this.sync(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    new MutationObserver(() => { const was = this.l, live = this.call && !this.call.first; this.own = null; this.sync(); if (live && this.l !== was) this.dial(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     this.sync(); if (st) { this.start3d(); this.greet(); }
     this.caps();
   }
