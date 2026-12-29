@@ -93,6 +93,7 @@
             c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(4)})`;
             c.style.zIndex = String(Math.round(1000 + z / 10));
             inners[i].style.setProperty('--fog', fog.toFixed(3));
+            inners[i].style.setProperty('--g', mix(52, i ? 8 : 40, Math.max(0, e)).toFixed(0) + '%');
             /* الكلام مايصغرش مع الصورة في اللوحة */
             const tiny = slots[i].s * ch < 92;
             const grow = tiny ? 1 : e > 0 && i ? mix(1, clamp((small ? .62 : .56) / slots[i].s, 1, 2.1), e) : 1;

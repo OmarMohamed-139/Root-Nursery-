@@ -907,7 +907,7 @@ html[dir="ltr"] .btn.arrow::after {
 .gl-card { aspect-ratio: 3 / 2; }
 .gl-in { position: relative; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; background: #12305a; }
 .gl-in img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.gl-in::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(6, 18, 40, 0) 26%, rgba(6, 18, 40, .62) 64%, rgba(6, 18, 40, .95) 100%); }
+.gl-in::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(6, 18, 40, 0) var(--g, 52%), rgba(6, 18, 40, .9) 100%); }
 .gl-in::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: #081a38; opacity: var(--fog, 0); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); pointer-events: none; }
 .gl-cap { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; padding: clamp(16px, 2.2vw, 30px); transform-origin: left bottom; }
 html[dir="rtl"] .gl-cap { transform-origin: right bottom; }
@@ -915,6 +915,7 @@ html[dir="rtl"] .gl-cap { transform-origin: right bottom; }
 .gl-cap span { display: block; margin-top: 4px; font-size: clamp(1rem, 1.3vw, 1.3rem); font-weight: 600; line-height: 1.5; }
 .gl-bar { display: none; }
 .gl:not(.fly) .gl-cap strong { font-size: 1.6rem; }
+.gl:not(.fly) .gl-in { --g: 14%; }
 
 .gl.fly { height: 440vh; }
 .gl.fly .gl-stick { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); padding: 0; }
