@@ -144,10 +144,11 @@
         e.preventDefault();
         turnTo(k);
         setTimeout(() => {
-            quietUntil = Date.now() + 600;
-            setOpen(false);
+            quietUntil = Date.now() + 900;
+            const samePage = a.href.split('#')[0] === window.location.href.split('#')[0];
+            if (samePage) setOpen(false);
             window.location.href = a.href;
-        }, reduced.matches ? 0 : 340);
+        }, reduced.matches ? 0 : 200);
     }));
     hub.addEventListener('click', () => setOpen(!open));
     if (avatar) avatar.addEventListener('click', () => setOpen(false));
@@ -197,4 +198,12 @@
         const hash = window.location.hash;
         if (isHome && (!hash || hash === '#home') && window.scrollY < 8 && roomy()) setOpen(true);
     }, 0);
+
+    /* نجهّز الصفحات قبل الدوسة عشان تفتح على طول */
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+        const rules = document.createElement('script');
+        rules.type = 'speculationrules';
+        rules.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: './*' }, eagerness: 'moderate' }] });
+        document.head.append(rules);
+    }
 })();

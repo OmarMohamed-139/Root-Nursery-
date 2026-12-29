@@ -100,3 +100,18 @@
 @media (prefers-reduced-motion: reduce) {
     .nb, .nb *, .nb *::after, .dial *, roots-avatar { transition: none !important; }
 }
+
+/* ---------- الانتقال بين الصفحات: الناف بار ثابت والمحتوى بيتبدّل بنعومة ---------- */
+@view-transition { navigation: auto; }
+html { background: #0a1f44; }
+.nb { view-transition-name: site-bar; }
+.dial { view-transition-name: site-dial; }
+::view-transition-group(site-bar), ::view-transition-group(site-dial) { z-index: 5; animation-duration: .3s; }
+::view-transition-old(root) { animation: vt-out .2s ease both; }
+::view-transition-new(root) { animation: vt-in .42s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

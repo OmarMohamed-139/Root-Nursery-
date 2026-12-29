@@ -9,8 +9,6 @@
     const videoStageSection = document.getElementById('videoStageSection');
     const coverBars = Array.from(document.querySelectorAll('#videoCoverBars .vc-bar'));
     const welcomeDirSection = document.getElementById('welcomeDirectorSection');
-    const wdPhotoStep = document.getElementById('wdPhotoStep');
-    const wdQuoteSteps = Array.from(document.querySelectorAll('#welcomeDirectorSection .wd-quote-step'));
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* تبديل نص الهيرو الكبير فوق الفيديو */
@@ -71,103 +69,14 @@
         });
     }
 
-    /* حركة ظهور صورة المديرة أولاً ثم الكتابة والتوقيع مع التمرير */
-    const wdPhotoState = {
-        opacity: 0,
-        ty: 48,
-        scale: 0.96
-    };
-
-    const wdStates = wdQuoteSteps.map(function () {
-        return {
-            opacity: 0,
-            ty: 28
-        };
-    });
-
-    function computeWdTargets() {
-        if (!welcomeDirSection) {
-            return {
-                photo: { opacity: 1, ty: 0, scale: 1 },
-                quotes: []
-            };
-        }
-
-        if (reducedMotion || window.innerWidth <= 960) {
-            return {
-                photo: { opacity: 1, ty: 0, scale: 1 },
-                quotes: wdQuoteSteps.map(function () {
-                    return { opacity: 1, ty: 0 };
-                })
-            };
-        }
-
-        const rect = welcomeDirSection.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const scrollable = Math.max(1, rect.height - vh);
-        const progress = clamp(-rect.top / scrollable, 0, 1);
-
-        // 1) الصورة تظهر أولاً (0.00 -> 0.25)
-        const photoP = clamp(progress / 0.25, 0, 1);
-        const photoEased = smoothstep(0, 1, photoP);
-        const photoTarget = {
-            opacity: photoEased,
-            ty: (1 - photoEased) * 44,
-            scale: 0.96 + photoEased * 0.04
-        };
-
-        // 2) الكتابة تظهر بعد الصورة على مرحلتين
-        const quoteWindows = [
-            [0.22, 0.45],
-            [0.44, 0.72]
-        ];
-
-        const quotesTarget = wdQuoteSteps.map(function (_, idx) {
-            const win = quoteWindows[idx] || [0.3, 0.65];
-            const localP = clamp((progress - win[0]) / Math.max(0.05, win[1] - win[0]), 0, 1);
-            const eased = smoothstep(0, 1, localP);
-            return {
-                opacity: eased,
-                ty: (1 - eased) * 26
-            };
-        });
-
-        return {
-            photo: photoTarget,
-            quotes: quotesTarget
-        };
-    }
-
-    function applyWdStates(targetObj) {
-        if (wdPhotoStep && targetObj.photo) {
-            const p = targetObj.photo;
-            wdPhotoStep.style.opacity = p.opacity.toFixed(4);
-            wdPhotoStep.style.transform =
-                'translate3d(0, ' + p.ty.toFixed(2) + 'px, 0) scale(' + p.scale.toFixed(4) + ')';
-        }
-
-        wdQuoteSteps.forEach(function (el, idx) {
-            const st = targetObj.quotes[idx];
-            if (!st) return;
-            el.style.opacity = st.opacity.toFixed(4);
-            el.style.transform = 'translate3d(0, ' + st.ty.toFixed(2) + 'px, 0)';
-        });
-    }
-
-    function syncWdImmediate() {
-        const targets = computeWdTargets();
-        wdPhotoState.opacity = targets.photo.opacity;
-        wdPhotoState.ty = targets.photo.ty;
-        wdPhotoState.scale = targets.photo.scale;
-
-        targets.quotes.forEach(function (t, idx) {
-            wdStates[idx] = Object.assign({}, t);
-        });
-
-        applyWdStates({
-            photo: wdPhotoState,
-            quotes: wdStates
-        });
+    /* سكشن المديرة: يظهر بهدوء مرة واحدة */
+    if (welcomeDirSection && !reducedMotion && 'IntersectionObserver' in window) {
+        welcomeDirSection.classList.add('rise');
+        new IntersectionObserver(function (entries, io) {
+            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            welcomeDirSection.classList.add('in');
+            io.disconnect();
+        }, { threshold: 0.18 }).observe(welcomeDirSection);
     }
 
     function showPage() {
@@ -183,12 +92,11 @@
             link.classList.toggle('on', link.getAttribute('href') === '#' + hash);
         });
 
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
         if (hash === 'home') {
             playTopVideo();
         }
         updateVideoCoverBars();
-        syncWdImmediate();
         syncHighlightsImmediate();
     }
 
@@ -358,39 +266,8 @@
     function stepSmoothHighlights() {
         rafId = null;
         const { bgTargets, cardTargets } = computeTargets();
-        const wdTargets = computeWdTargets();
         const factor = reducedMotion ? 1 : 0.14;
         let needsMore = false;
-
-        wdPhotoState.opacity = lerp(wdPhotoState.opacity, wdTargets.photo.opacity, factor);
-        wdPhotoState.ty = lerp(wdPhotoState.ty, wdTargets.photo.ty, factor);
-        wdPhotoState.scale = lerp(wdPhotoState.scale, wdTargets.photo.scale, factor);
-
-        if (
-            Math.abs(wdPhotoState.opacity - wdTargets.photo.opacity) > 0.0015 ||
-            Math.abs(wdPhotoState.ty - wdTargets.photo.ty) > 0.12 ||
-            Math.abs(wdPhotoState.scale - wdTargets.photo.scale) > 0.0015
-        ) {
-            needsMore = true;
-        }
-
-        wdTargets.quotes.forEach(function (t, idx) {
-            const cur = wdStates[idx];
-            cur.opacity = lerp(cur.opacity, t.opacity, factor);
-            cur.ty = lerp(cur.ty, t.ty, factor);
-
-            if (
-                Math.abs(cur.opacity - t.opacity) > 0.0015 ||
-                Math.abs(cur.ty - t.ty) > 0.12
-            ) {
-                needsMore = true;
-            }
-        });
-
-        applyWdStates({
-            photo: wdPhotoState,
-            quotes: wdStates
-        });
 
         bgTargets.forEach((t, idx) => {
             const cur = bgStates[idx];
@@ -435,7 +312,6 @@
     function scheduleSmoothHighlights() {
         updateVideoCoverBars();
         if (reducedMotion) {
-            syncWdImmediate();
             syncHighlightsImmediate();
             return;
         }
@@ -446,6 +322,9 @@
 
     window.addEventListener('scroll', scheduleSmoothHighlights, { passive: true });
     window.addEventListener('resize', scheduleSmoothHighlights, { passive: true });
-    window.addEventListener('hashchange', showPage);
+    window.addEventListener('hashchange', function () {
+        if (document.startViewTransition && !reducedMotion) document.startViewTransition(showPage);
+        else showPage();
+    });
     showPage();
 })();

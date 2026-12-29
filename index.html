@@ -4,12 +4,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script>
+        /* اللغة المحفوظة تتحط قبل ما الصفحة تترسم، عشان ماتقلبش قدام الزائر */
+        try { if (localStorage.getItem('roots-lang') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; } } catch (e) { }
+    </script>
+    <link rel="preconnect" href="https://res.cloudinary.com">
     <title>Roots Nursery | Strong roots, bright future</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600&family=Fraunces:opsz,wght@9..144,600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=31f81e64">
-    <link rel="stylesheet" href="nav.css?v=721f2b75">
+    <link rel="stylesheet" href="style.css?v=18518c19">
+    <link rel="stylesheet" href="nav.css?v=b66103a1">
 </head>
 
 <body>
@@ -145,63 +150,47 @@
             </section>
 
             <!-- سيكشن كلمة المديرة (Welcome From the Director) مطابق لتصميم وحركة الفيديو -->
-            <section class="welcome-dir-stage" id="welcomeDirectorSection" aria-label="Welcome From the Director">
-                <div class="welcome-dir-sticky">
-                    <div class="wrap">
-                        <div class="welcome-dir-3col">
-                            <!-- العمود الأول: العنوان -->
-                            <div class="wd-col-title">
-                                <h2>
-                                    <ar>كلمة<br>المديرة</ar>
-                                    <en>Welcome From<br>the Director</en>
-                                </h2>
-                            </div>
-
-                            <!-- العمود الثاني: صورة المديرة تظهر أولاً مع السكرول -->
-                            <div class="wd-col-photo">
-                                <div class="wd-photo-step" id="wdPhotoStep">
-                                    <img class="welcome-dir-cutout" src="director.png" alt="Director of Roots Nursery"
-                                        loading="lazy">
-                                </div>
-                            </div>
-
-                            <!-- العمود الثالث: الرسالة والتوقيع بتأثير ظهور بعد الصورة -->
-                            <div class="wd-col-quote">
-                                <div class="wd-quote-step" data-wd-step="0">
-                                    <p>
-                                        <ar>يسعدني ويشرفني أن أرحب بكم في الموقع الرسمي لحضانة Roots، حيث نضع الأساس
-                                            المتين لمستقبل أطفالكم.</ar>
-                                        <en>It is my distinct pleasure to welcome you to the official website of Roots
-                                            Nursery.</en>
-                                    </p>
-                                </div>
-                                <div class="wd-quote-step" data-wd-step="1">
-                                    <p>
-                                        <ar>ندعوكم لاستكشاف برامجنا التعليمية المبتكرة وبيئتنا الآمنة التي تجمع بين
-                                            التربية الحديثة وتقنيات الذكاء الاصطناعي لتنمية مهارات طفلكم العقلية
-                                            والإبداعية.</ar>
-                                        <en>I encourage you to explore and discover the breadth of our programmes and
-                                            the dynamic community that defines Roots’ unique character.</en>
-                                    </p>
-                                    <p>
-                                        <ar>سواء كنتم من أسرة Roots بالفعل أو تفكرون في الانضمام إلينا، نحن ملتزمون
-                                            بتزويدكم بكل المعلومات والدعم لاتخاذ القرار الأنسب لطفلكم.</ar>
-                                        <en>Whether you are a valued member of our nursery family or are considering
-                                            becoming one, we are committed to providing you with all the information and
-                                            resources you may require.</en>
-                                    </p>
-                                    <div class="welcome-dir-sign">
-                                        <strong>
-                                            <ar>مديرة حضانة Roots</ar>
-                                            <en>Director, Roots Nursery</en>
-                                        </strong>
-                                        <span>
-                                            <ar>الإدارة والهيئة التعليمية</ar>
-                                            <en>Management &amp; Educators</en>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
+            <section class="wd" id="welcomeDirectorSection" aria-labelledby="wdTitle">
+                <div class="wrap wd-grid">
+                    <h2 class="wd-title" id="wdTitle">
+                        <ar>كلمة المديرة</ar>
+                        <en>Welcome From the Director</en>
+                    </h2>
+                    <div class="wd-photo">
+                        <div class="wd-arch">
+                            <img src="director-portrait.webp" width="528" height="1038" alt="Director of Roots Nursery">
+                        </div>
+                    </div>
+                    <div class="wd-text">
+                        <p class="wd-lead">
+                            <ar>يسعدني ويشرفني أن أرحب بكم في الموقع الرسمي لحضانة Roots، حيث نضع الأساس
+                            المتين لمستقبل أطفالكم.</ar>
+                            <en>It is my distinct pleasure to welcome you to the official website of Roots
+                            Nursery.</en>
+                        </p>
+                        <p>
+                            <ar>ندعوكم لاستكشاف برامجنا التعليمية المبتكرة وبيئتنا الآمنة التي تجمع بين
+                            التربية الحديثة وتقنيات الذكاء الاصطناعي لتنمية مهارات طفلكم العقلية
+                            والإبداعية.</ar>
+                            <en>I encourage you to explore and discover the breadth of our programmes and
+                            the dynamic community that defines Roots’ unique character.</en>
+                        </p>
+                        <p>
+                            <ar>سواء كنتم من أسرة Roots بالفعل أو تفكرون في الانضمام إلينا، نحن ملتزمون
+                            بتزويدكم بكل المعلومات والدعم لاتخاذ القرار الأنسب لطفلكم.</ar>
+                            <en>Whether you are a valued member of our nursery family or are considering
+                            becoming one, we are committed to providing you with all the information and
+                            resources you may require.</en>
+                        </p>
+                        <div class="wd-sign">
+                            <strong>
+                                <ar>مديرة حضانة Roots</ar>
+                                <en>Director, Roots Nursery</en>
+                            </strong>
+                            <span>
+                                <ar>الإدارة والهيئة التعليمية</ar>
+                                <en>Management &amp; Educators</en>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -801,9 +790,9 @@
         </div>
     </footer>
 
-    <script src="script.js" defer></script>
-    <script src="nav.js?v=f63a5669" defer></script>
-    <script src="roots-ahmed.js?v=86af6a49" defer></script>
+    <script src="script.js?v=e084d428" defer></script>
+    <script src="nav.js?v=4b8a2a22" defer></script>
+    <script src="roots-ahmed.js?v=5e6879c5" defer></script>
 </body>
 
 </html>
