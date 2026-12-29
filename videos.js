@@ -198,8 +198,9 @@
         const Rx = Math.min(W * (W < 820 ? .5 : .33), H * .78), Rz = H * .56, open = 1 - Math.pow(1 - enter, 3);
         nodes.forEach((n, i) => {
             const d = wrap(i - rot, N), a = d / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), f = Math.max(0, 1 - Math.abs(d) * 1.6);
-            const x = s * Rx * open + px * -14 * c, y = -(1 - c) * H * .055 + H * .02 + Math.sin(t * 1.3 + i * 1.7) * 6 + (1 - open) * H * .5, z = (c - .62) * Rz;
-            n.btn.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(s * 40 + px * 9 * f + (1 - open) * 160).toFixed(2)}deg) rotateX(${(-py * 6 * f).toFixed(2)}deg) scale(${(.84 + .16 * (c + 1) / 2).toFixed(4)})`;
+            const x = s * Rx * open + px * -14 * c, y = -(1 - c) * H * .055 + H * .02 + Math.sin(t * 1.3 + i * 1.7) * 6 + (1 - open) * H * .16, z = (c - .62) * Rz;
+            n.btn.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(s * 40 + px * 9 * f + (1 - open) * 70).toFixed(2)}deg) rotateX(${(-py * 6 * f).toFixed(2)}deg) scale(${(.84 + .16 * (c + 1) / 2).toFixed(4)})`;
+            n.btn.style.opacity = enter < 1 ? open.toFixed(3) : '';
             n.btn.style.zIndex = String(Math.round(100 + c * 50));
             n.box.style.setProperty('--shade', ((1 - c) * .33).toFixed(3));
             n.box.style.setProperty('--front', f.toFixed(3));
